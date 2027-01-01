@@ -926,3 +926,50 @@ B["Mensetsu 4 Umum 16-30"].push(
 ["Terakhir bilang?",["ありがとうございました","じゃあね","またね","バイバイ"],0,"penutup formal"]
 );
 </script>
+<script>
+let peta={
+"Bedah Soal JFT-Basic":["Bedah Pola JFT","JFT Simulasi 1","JFT Simulasi 2","JFT Simulasi 3"],
+"Drill JFT Modul 1":["Drill Hari 1 Perkenalan","Drill Hari 2 Keluarga","Drill Hari 3 Rumah","Drill Hari 4 Rutinitas","Drill Hari 5 Hobi","Drill Hari 6 Cuaca","Drill Hari 7 Review"],
+"Drill JFT Modul 2":["JFT Simulasi 1","JFT Simulasi 2","JFT Simulasi 3"],
+"Mensetsu SSW":["Mensetsu 1 Etika","Mensetsu 2 Jikoshoukai","Mensetsu 3 Umum 1-15","Mensetsu 4 Umum 16-30"],
+"SSW Kaigo":["Mensetsu Kaigo"],
+"SSW Makanan":["Mensetsu Restoran","Mensetsu Pengolahan Makanan"],
+"SSW Pertanian":["Mensetsu Pertanian","Mensetsu Peternakan","Mensetsu Perikanan"],
+"SSW Pengemudi":["Mensetsu Transportasi"],
+"SSW Otomotif":["Mensetsu Perawatan Mobil"],
+"SSW Aviation":["Mensetsu Penerbangan"],
+"Hiragana & katakana":["Kana"],
+"Kosakata SSW":["Mensetsu 3 Umum 1-15"],
+"Pola kalimat JFT":["Bedah Pola JFT"],
+"Ungkapan kerja":["Mensetsu 1 Etika","Mensetsu 2 Jikoshoukai"],
+"Kanji dasar":["Kanji"],
+"Kata kerja":["Kata Kerja"],
+"Kata sifat":["Kata Sifat"],
+"Partikel":["Partikel"],
+"Angka & jam":["Angka"],
+"Kosakata harian":["Kosakata"],
+"Tanda di Jepang":["Mensetsu 1 Etika"],
+"Budaya kerja":["Mensetsu 4 Umum 16-30"],
+"Tips JFT":["Bedah Pola JFT"],
+"Game kana":["Kana"]
+};
+function bukaPeta(judul){
+let daftar=(peta[judul]||[]).filter(k=>B[k]);
+bp.style.display="block";
+if(!daftar.length){bp.innerHTML="<h2>"+judul+"</h2><p>Materi ini lagi disiapin, bentar lagi ada ya.</p><button id='tutup2' style='padding:12px 20px'>Tutup</button>";document.getElementById("tutup2").onclick=()=>bp.style.display="none";return}
+bp.innerHTML="<h2>"+judul+"</h2>"+daftar.map(k=>'<button data-k="'+k+'" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff8f0;font-size:16px">'+k+" ("+B[k].length+" soal)</button>").join("")+'<button id="tutup2" style="margin-top:16px;padding:12px 20px">Tutup</button>';
+bp.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>mulai(b.dataset.k));
+document.getElementById("tutup2").onclick=()=>bp.style.display="none";
+}
+setTimeout(function(){
+document.querySelectorAll("div,a,li,button").forEach(el=>{
+let t=(el.innerText||"").trim();
+Object.keys(peta).forEach(j=>{
+if(t.includes(j)&&t.length<j.length+30&&!el.dataset.sambung){
+el.dataset.sambung="1";el.style.cursor="pointer";
+el.addEventListener("click",function(e){e.preventDefault();bukaPeta(j)});
+}
+});
+});
+},500);
+</script>
