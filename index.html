@@ -973,3 +973,8 @@ el.addEventListener("click",function(e){e.preventDefault();bukaPeta(j)});
 });
 },500);
 </script>
+<script>
+document.addEventListener("click",function(e){
+alert("Klik ketangkep: "+(e.target.innerText||e.target.tagName).slice(0,60));
+},true);
+</script>
