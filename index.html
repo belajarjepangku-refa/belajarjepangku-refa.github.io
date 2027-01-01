@@ -1101,3 +1101,17 @@ B["Mensetsu Kaigo"]=[
 ["食事の介助 artinya?",["bantu makan","bantu tidur saja","bantu jalan saja","bantu mandi saja"],0,"kaijo"]
 ];
 </script>
+<script>
+let bukaLama=bukaPeta;
+bukaPeta=function(judul){
+if(judul==="Mensetsu SSW"){
+let daftar=Object.keys(B).filter(k=>k.startsWith("Mensetsu"));
+bp.style.display="block";
+bp.innerHTML="<h2>Mensetsu SSW</h2>"+daftar.map(k=>'<button data-k="'+k+'" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff8f0;font-size:16px">'+k+" ("+B[k].length+" soal)</button>").join("")+'<button id="tutup3" style="margin-top:16px;padding:12px 20px">Tutup</button>';
+bp.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>mulai(b.dataset.k));
+document.getElementById("tutup3").onclick=()=>bp.style.display="none";
+return;
+}
+bukaLama(judul);
+};
+</script>
