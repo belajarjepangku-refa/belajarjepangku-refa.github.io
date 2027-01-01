@@ -850,3 +850,15 @@ B["Mensetsu Penerbangan"].push(
 ["安全 artinya?",["keselamatan","kecepatan","murah","nyaman saja"],0,"anzen"]
 );
 B["Mensetsu Transportasi"]=
+  </script>
+<script>
+let d=document.createElement("div");
+d.innerHTML='<button id="bb" style="position:fixed;bottom:20px;right:20px;z-index:9999;background:#e63946;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-weight:bold">📚 Bank Soal Baru</button><div id="bp" style="display:none;position:fixed;inset:0;background:#fff;z-index:10000;overflow:auto;padding:20px;font-family:sans-serif"></div>';
+document.body.appendChild(d);
+let bp=document.getElementById("bp"),cur=[],ci=0,sc=0;
+function menu(){bp.innerHTML="<h2>📚 Bank Soal Baru</h2>"+Object.keys(B).map(k=>'<button onclick="mulai(\''+k.replace(/'/g,"")+'\')" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff8f0;font-size:16px">'+k+" ("+B[k].length+' soal)</button>').join("")+'<button onclick="bp.style.display=\'none\'" style="margin-top:16px;padding:12px 20px">Tutup</button>'}
+function mulai(k){cur=B[k];ci=0;sc=0;soal()}
+function soal(){if(ci>=cur.length){bp.innerHTML="<h2>Selesai! 🎉</h2><p>Skor: "+sc+"/"+cur.length+'</p><button onclick="menu()" style="padding:12px 20px">Kembali</button>';return}let q=cur[ci];bp.innerHTML="<p>Soal "+(ci+1)+"/"+cur.length+"</p><h3>"+q[0]+"</h3>"+q[1].map((o,i)=>'<button onclick="jawab('+i+')" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:16px">'+o+"</button>").join("")+'<div id="fb"></div>'}
+function jawab(i){let q=cur[ci],ok=i===q[2];if(ok)sc++;document.getElementById("fb").innerHTML="<p>"+(ok?"✅ Benar!":"❌ Salah, jawaban: "+q[1][q[2]])+"<br>"+(q[3]||"")+'</p><button onclick="ci++;soal()" style="padding:12px 20px;background:#e63946;color:#fff;border:0;border-radius:10px">Lanjut</button>'}
+document.getElementById("bb").onclick=function(){bp.style.display="block";menu()};
+</script>
