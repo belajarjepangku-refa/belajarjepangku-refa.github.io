@@ -862,3 +862,67 @@ function soal(){if(ci>=cur.length){bp.innerHTML="<h2>Selesai! 🎉</h2><p>Skor: 
 function jawab(i){let q=cur[ci],ok=i===q[2];if(ok)sc++;document.getElementById("fb").innerHTML="<p>"+(ok?"✅ Benar!":"❌ Salah, jawaban: "+q[1][q[2]])+"<br>"+(q[3]||"")+'</p><button onclick="ci++;soal()" style="padding:12px 20px;background:#e63946;color:#fff;border:0;border-radius:10px">Lanjut</button>'}
 document.getElementById("bb").onclick=function(){bp.style.display="block";menu()};
 </script>
+<script>
+B["Mensetsu 1 Etika"]=B["Mensetsu 1 Etika"]||[];
+B["Mensetsu 1 Etika"].push(
+["Masuk ruang wawancara bilang?",["失礼します","ただいま","いただきます","おやすみ"],0,"permisi"],
+["Sebelum duduk?",["dipersilakan dulu","langsung duduk","main HP","berdiri terus"],0,"tunggu どうぞ"],
+["Posisi duduk?",["tegak, tangan di paha","kaki silang","bersandar santai","tangan di kantong"],0,"formal"],
+["Akhir wawancara bilang?",["ありがとうございました","またね","じゃあね","バイバイ"],0,"terima kasih formal"],
+["Keluar ruangan bilang?",["失礼しました","ただいま","いただきます","おかえり"],0,"pamit"],
+["Pakaian wawancara?",["kemeja rapi celana panjang","kaos jeans sobek","sandal","hoodie"],0,"formal"],
+["Datang berapa menit sebelum?",["10-15 menit","tepat mulai","telat 5 menit","sesudah selesai"],0,"datang awal"],
+["HP saat wawancara?",["silent / mati","diangkat","main sebentar","bunyi di meja"],0,"silent"],
+["Kontak mata?",["lihat pewawancara","lihat lantai","lihat jendela","pejam mata"],0,"eye contact"],
+["Tidak dengar pertanyaan?",["もう一度お願いします","diam saja","jawab asal","tertawa saja"],0,"minta ulang sopan"]
+);
+B["Mensetsu 2 Jikoshoukai"]=B["Mensetsu 2 Jikoshoukai"]||[];
+B["Mensetsu 2 Jikoshoukai"].push(
+["Pembuka jikoshoukai?",["はじめまして","ただいま","いただきます","おやすみ"],0,"hajimemashite"],
+["___ レファです。",["わたしは","わたしを","わたしへ","わたしと"],0,"saya Refa"],
+["インドネシア___ きました。",["から","へ","に","で"],0,"dari Indonesia"],
+["20___ です。",["歳","時","日","月"],0,"20 tahun"],
+["趣味は 音楽___。",["です","ます","ました","ません"],0,"hobi musik"],
+["真面目な___ です。",["ところ","ことへ","ことに","ことを"],0,"sisi rajin"],
+["Penutup jikoshoukai?",["よろしくお願いします","さようなら","またね","じゃあ"],0,"yoroshiku"],
+["Urutan yang bagus?",["nama asal umur hobi kelebihan penutup","hobi dulu","langsung gaji","diam"],0,"struktur rapi"],
+["日本語を 勉強して ___。",["います","あります","ください","いいです"],0,"sedang belajar"],
+["日本で ___ 働きたいです。",["長く","長くに","長さ","長いに"],0,"kerja lama"]
+);
+B["Mensetsu 3 Umum 1-15"]=B["Mensetsu 3 Umum 1-15"]||[];
+B["Mensetsu 3 Umum 1-15"].push(
+["なぜ日本で働きたいですか artinya?",["kenapa ingin kerja di Jepang","kapan ke Jepang","rumah di mana","gaji berapa"],0,"alasan ke Jepang"],
+["Jawaban aman alasan?",["belajar budaya kerja dan menabung untuk keluarga","ikut teman saja","tidak tahu","gaji saja"],0,"positif jelas"],
+["あなたの長所は何ですか artinya?",["kelebihanmu apa","kekuranganmu apa","hobimu apa","umurmu berapa"],0,"chousho"],
+["短所 artinya?",["kekurangan","kelebihan","hobi","pengalaman"],0,"tansho"],
+["Jawab kekurangan aman?",["terlalu teliti, belajar lebih cepat","saya malas","sering telat","tidak punya"],0,"plus perbaikan"],
+["日本語はどのくらいできますか artinya?",["bahasa Jepang sejauh apa","kapan belajar","di mana belajar","siapa guru"],0,"level bahasa"],
+["残業できますか artinya?",["bisa lembur?","bisa libur?","bisa pulang?","bisa makan?"],0,"zangyou"],
+["Jawab bisa lembur?",["はい、できます","いいえ、帰ります","わかりません saja","またね"],0,"hai dekimasu"],
+["夜勤できますか artinya?",["bisa shift malam?","shift pagi saja","libur malam","tidur"],0,"yakin"],
+["家族は賛成していますか artinya?",["keluarga setuju?","keluarga di mana","berapa orang","kerja apa"],0,"sansei"],
+["いつから働けますか artinya?",["kapan bisa mulai kerja","kapan pulang","kapan libur","kapan gaji"],0,"mulai kerja"],
+["何年働きたいですか artinya?",["ingin kerja berapa tahun","umur berapa","di mana","gaji berapa"],0,"durasi"],
+["Jawab durasi aman?",["できるだけ長く働きたいです","1 bulan saja","tidak tahu","sebentar saja"],0,"selama mungkin"],
+["健康ですか artinya?",["sehat?","sakit?","lelah?","lapar?"],0,"kenkou"],
+["アレルギーはありますか artinya?",["punya alergi?","suka makanan apa","bisa masak?","penyakit saja"],0,"alergi"]
+);
+B["Mensetsu 4 Umum 16-30"]=B["Mensetsu 4 Umum 16-30"]||[];
+B["Mensetsu 4 Umum 16-30"].push(
+["なぜこの仕事を選びましたか artinya?",["kenapa pilih pekerjaan ini","kenapa telat","kenapa pulang","kenapa diam"],0,"alasan bidang"],
+["経験はありますか artinya?",["punya pengalaman?","punya uang?","punya teman?","punya rumah?"],0,"keiken"],
+["大変な仕事でも大丈夫ですか artinya?",["kerja berat tidak apa-apa?","ringan saja?","libur banyak?","gaji besar?"],0,"siap berat"],
+["Jawab siap berat?",["はい、大丈夫です。頑張ります","いいえ、無理です","わかりません","またね"],0,"hai daijoubu"],
+["チームで働けますか artinya?",["bisa kerja tim?","sendiri saja","jadi bos","libur"],0,"tim"],
+["規則を守れますか artinya?",["bisa patuhi aturan?","langgar aturan","buat aturan","pulang cepat"],0,"kisoku"],
+["時間を守れますか artinya?",["bisa tepat waktu?","bisa telat","lembur saja","tidur"],0,"tepat waktu"],
+["日本で何をしたいですか artinya?",["ingin apa di Jepang","pulang kapan","makan apa saja","tidur di mana"],0,"target"],
+["将来の夢は何ですか artinya?",["mimpi masa depan apa","hobi apa","umur berapa","asal mana"],0,"yume"],
+["お金を何に使いますか artinya?",["uang untuk apa","uang berapa","gaji kapan","tabungan di mana"],0,"tujuan uang"],
+["Jawab tujuan uang?",["家族のために貯金します","遊びます saja","tidak tahu","habis semua"],0,"nabung keluarga"],
+["寒いところでも大丈夫ですか artinya?",["tempat dingin tidak apa-apa?","panas saja","salju saja","rumah di mana"],0,"siap dingin"],
+["田舎でも大丈夫ですか artinya?",["di desa tidak apa-apa?","kota saja","gunung saja","laut saja"],0,"inaka"],
+["質問はありますか artinya?",["ada pertanyaan?","ada uang?","ada waktu saja","ada teman?"],0,"shitsumon"],
+["Terakhir bilang?",["ありがとうございました","じゃあね","またね","バイバイ"],0,"penutup formal"]
+);
+</script>
