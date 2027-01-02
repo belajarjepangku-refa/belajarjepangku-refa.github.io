@@ -895,8 +895,8 @@ daftarUmum.innerHTML=kartu([["面接","Mensetsu 1 Etika"],["面接","Mensetsu 2 
 </script>
 <script>
 grid.insertAdjacentHTML('afterend','<h1>Katakana</h1><p>Klik buat dengar</p><div class="grid" id="grid2"></div>');
-const K="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン".split("");
+const KK="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン".split("");
 const KR="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(" ");
-grid2.innerHTML=K.map((k,i)=>`<button class="kana" onclick="bunyi('${k}')"><b>${k}</b><span>${KR[i]}</span></button>`).join("");
+grid2.innerHTML=KK.map((k,i)=>`<button class="kana" onclick="bunyi('${k}')"><b>${k}</b><span>${KR[i]}</span></button>`).join("");
 </script>
 </body></html>
