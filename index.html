@@ -905,4 +905,7 @@ const KATA="アイウエオカキクケコサシスセソタチツテトナニ�
 const ROMA="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(" ");
 bunyi=function(k){let i=HIRA.indexOf(k);if(i<0)i=KATA.indexOf(k);speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(i>=0?ROMA[i]:k);u.lang='id-ID';u.rate=0.8;speechSynthesis.speak(u);}
 </script>
+<script>
+bunyi=function(k){let a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q='+encodeURIComponent(k));a.play();}
+</script>
 </body></html>
