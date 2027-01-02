@@ -8,7 +8,7 @@ header{position:sticky;top:12px;background:#fff;border:1px solid #e5e9f0;border-
 .bunga{width:42px;height:42px;background:#123a6d;border-radius:50%;display:grid;place-items:center}
 .dash{background:#123a6d;color:#fff;border:0;padding:13px 20px;border-radius:999px;font-weight:700}
 h1{font-size:32px}h2{font-size:30px}p{color:#5b6b82}
-.card{border:1px solid #dfe5ee;border-radius:22px;padding:24px;margin:18px 0}
+.card{border:1px solid #dfe5ee;border-radius:22px;padding:24px;margin:18px 0;cursor:pointer}
 .atas{display:flex;justify-content:space-between}.kanji{color:#123a6d;font-size:34px;font-weight:900}
 .tag{background:#e8f3ec;color:#177245;font-weight:700;padding:8px 14px;border-radius:999px;height:fit-content}
 .judul{font-size:22px;font-weight:800;margin-top:14px}
@@ -22,7 +22,7 @@ h1{font-size:32px}h2{font-size:30px}p{color:#5b6b82}
 .sembunyi{display:none}</style></head><body><div class="wrap">
 <header><div class="logo"><div class="bunga">🌸</div>Belajar Jepangku</div>
 <button class="dash" onclick="buka('home')">Dashboard</button></header>
-<div id="home"><h1>Belajar</h1><p>Semua materi gratis.</p>
+<div id="home"><h1>Belajar</h1><p>Semua materi gratis. Bank soal lengkap ada di tombol merah kanan bawah.</p>
 <h2>Materi</h2><div id="daftar"></div><h2>Materi dasar</h2><div id="daftarGratis"></div></div>
 <div id="hira" class="sembunyi"><h1>Hiragana</h1><p>Klik buat dengar.</p><div class="grid" id="grid"></div></div>
 <div id="isi" class="sembunyi"><h1 id="judulIsi"></h1><p>Klik buat dengar.</p><div class="grid2" id="gridIsi"></div></div>
@@ -32,8 +32,8 @@ h1{font-size:32px}h2{font-size:30px}p{color:#5b6b82}
 <button class="dash" style="width:100%;padding:16px" onclick="lanjut()">Berikutnya</button></div>
 </div>
 <script>
-let M=[["合格","Bedah Soal JFT-Basic"],["毎日","Drill JFT Modul 1"],["毎日","Drill JFT Modul 2"],["面接","Mensetsu SSW"],["介護","SSW Kaigo"],["食品","SSW Makanan"],["農業","SSW Pertanian"],["運送","SSW Pengemudi"],["整備","SSW Otomotif"],["航空","SSW Aviation"]];
-let G=[["あ ア","Hiragana & katakana"],["介護","Kosakata SSW"],["〜て","Pola kalimat JFT"],["挨拶","Ungkapan kerja"],["日本","Kanji dasar"],["行く","Kata kerja"],["大きい","Kata sifat"],["は・が","Partikel"],["三時","Angka & jam"],["駅","Kosakata harian"],["禁煙","Tanda di Jepang"],["報連相","Budaya kerja"],["合格","Tips JFT"],["遊","Game kana"]];
+let M=[["合格","JFT Simulasi 1"],["合格","JFT Simulasi 2"],["合格","JFT Simulasi 3"],["〜て","Bedah Pola JFT"],["面接","Mensetsu 1 Etika"],["面接","Mensetsu 2 Jikoshoukai"],["面接","Mensetsu 3 Umum 1-15"],["面接","Mensetsu 4 Umum 16-30"],["介護","SSW Kaigo"],["食品","SSW Makanan"],["農業","SSW Pertanian"],["運送","SSW Pengemudi"],["整備","SSW Otomotif"],["航空","SSW Aviation"]];
+let G=[["あ ア","Hiragana & katakana"],["介護","Kosakata SSW"],["〜て","Pola kalimat JFT"],["挨拶","Ungkapan kerja"],["日本","Kanji dasar"],["行く","Kata kerja"],["大きい","Kata sifat"],["三時","Angka & jam"],["駅","Kosakata harian"],["禁煙","Tanda di Jepang"],["報連相","Budaya kerja"],["合格","Tips JFT"],["遊","Game kana"]];
 function kartu(a){return a.map(m=>`<div class="card" onclick="mulai('${m[1]}')"><div class="atas"><div class="kanji">${m[0]}</div><div class="tag">Gratis</div></div><div class="judul">${m[1]}</div></div>`).join("")}
 daftar.innerHTML=kartu(M);daftarGratis.innerHTML=kartu(G);
 let K="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん".split("");
@@ -54,364 +54,32 @@ let D={
 };
 function bunyi(h){let u=new SpeechSynthesisUtterance(h);u.lang="ja-JP";speechSynthesis.speak(u)}
 function buka(id){["home","hira","isi","lat"].forEach(x=>document.getElementById(x).classList.toggle("sembunyi",x!=id));scrollTo(0,0)}
-let S=[["わたし ___ がくせいです。",["は","が","に","を"],0,"は topik"],["へや ___ すんでいます。",["は","が","に","を"],2,"に tempat"],["うた ___ じょうずです。",["は","が","に","を"],1,"が jouzu"],["パン ___ たべます。",["は","が","に","を"],3,"を objek"],["がっこう ___ いきます。",["へ","が","を","と"],0,"へ tujuan"]];
-let i=0,skor=0,sudah=0;
-function mulai(j){if(j.includes("Hiragana"))return buka("hira");
+let B={},S=[],i=0,skor=0,sudah=0;
+function mulai(j){
+if(j.includes("Hiragana"))return buka("hira");
 if(D[j]){judulIsi.innerText=j;gridIsi.innerHTML=D[j].map(w=>`<button class="kata" onclick="bunyi('${w[1]}')"><b>${w[0]}</b>${w[1]}<br><span>${w[2]}</span></button>`).join("");return buka("isi")}
+if(j=="Game kana"){S=K.slice(0,10).map((k,n)=>[k+" bunyinya?",[R[n],R[n+1],R[n+2],R[n+3]],0,k+" = "+R[n]])}
+else if(B[j]){S=B[j]}else{S=[["Soal belum ada",["OK"],0,""]]}
 judulLat.innerText=j;i=0;skor=0;buka("lat");tampil()}
 function tampil(){sudah=0;isiBar.style.width=i/S.length*100+"%";nomor.innerText="Soal "+(i+1)+"/"+S.length+" Skor "+skor;pertanyaan.innerText=S[i][0];hasil.innerText="";pilihan.innerHTML=S[i][1].map((x,n)=>`<button class="soalbtn" onclick="jawab(${n})">${x}</button>`).join("")}
 function jawab(n){if(sudah)return;sudah=1;hasil.innerText=(n==S[i][2]?"✅ Benar! ":"❌ Salah. ")+S[i][3];if(n==S[i][2])skor++}
 function lanjut(){i++;if(i>=S.length){alert("Selesai skor "+skor+"/"+S.length);return buka("home")}tampil()}
-</script></body></html>
-<script>
-let B={
-"SSW Kaigo":[["介護 artinya?",["perawatan lansia","pabrik","pertanian","makanan"],0,"介護 = kaigo"],["利用者 artinya?",["keluarga","pengguna layanan","dokter","teman"],1,"利用者 = riyousha"]],
-"SSW Makanan":[["食品 artinya?",["minuman","makanan","pabrik","toko"],1,"食品 = shokuhin"],["衛生 artinya?",["kebersihan","bahaya","istirahat","kerja"],0,"衛生 = eisei"]],
-"SSW Pertanian":[["農業 artinya?",["peternakan","pertanian","perikanan","kehutanan"],1,"農業 = nougyou"],["野菜 artinya?",["buah","sayur","beras","bunga"],1,"野菜 = yasai"]],
-"Mensetsu SSW":[["自己紹介 artinya?",["perkenalan diri","alasan kerja","pengalaman","hobi"],0,"自己紹介 = jiko shoukai"],["志望理由 artinya?",["nama","umur","alasan melamar","alamat"],2,"志望理由 = shibou riyuu"]]
-};
-let mulaiLama=mulai;
-mulai=function(j){if(B[j]){S=B[j];judulLat.innerText=j;i=0;skor=0;buka("lat");tampil()}else mulaiLama(j)};
+function tambah(nama,soal){B[nama]=(B[nama]||[]).concat(soal)}
 </script>
 <script>
-Object.assign(B,{
-"SSW Pengemudi":[["運転 artinya?",["mengemudi","memperbaiki","memasak","bertani"],0,"運転 = unten"],["免許 artinya?",["mobil","SIM / lisensi","jalan","bensin"],1,"免許 = menkyo"]],
-"SSW Otomotif":[["整備 artinya?",["perawatan / servis","mengemudi","jual beli","cuci mobil"],0,"整備 = seibi"],["部品 artinya?",["mesin","suku cadang","ban","oli"],1,"部品 = buhin"]],
-"SSW Aviation":[["航空 artinya?",["kereta","penerbangan","kapal","bus"],1,"航空 = koukuu"],["空港 artinya?",["stasiun","pelabuhan","bandara","terminal"],2,"空港 = kuukou"]],
-"Bedah Soal JFT-Basic":[["わたしは インドネシア ___ きました。",["から","まで","へ","と"],0,"から = dari"],["きのう えいがを ___。",["みます","みました","みたい","みて"],1,"kemarin = lampau"]],
-"Drill JFT Modul 1":[["あした がっこうへ ___。",["いきました","いきます","いって","いきたい"],1,"besok = akan"],["パンを ___ ください。",["たべて","たべ","たべる","たべた"],0,"〜てください"]],
-"Drill JFT Modul 2":[["にほんごが すこし ___。",["わかります","わかって","わかるに","わかりたい"],0,"わかります = paham"],["でんしゃで かいしゃへ ___。",["いきます","きます","かえります","あります"],0,"pergi ke kantor"]]
-});
-</script>
-<script>
-let mulaiLama2=mulai;
-mulai=function(j){
-if(j=="Game kana"){
-S=K.slice(0,10).map((k,n)=>[k+" bunyinya?",[R[n],R[n+1],R[n+2],R[n+3]],0,k+" = "+R[n]]);
-judulLat.innerText="Game kana";i=0;skor=0;buka("lat");tampil()
-}else mulaiLama2(j)};
-</script>
-<script>
-B["SSW Kaigo"].push(
-["食事 artinya?",["makan","mandi","tidur","jalan"],0,"食事 = shokuji"],
-["入浴 artinya?",["makan","mandi","ganti baju","obat"],1,"入浴 = nyuuyoku"],
-["排泄 artinya?",["buang air","makan","tidur","olahraga"],0,"排泄 = haisetsu"],
-["車椅子 artinya?",["tongkat","kursi roda","tempat tidur","meja"],1,"車椅子 = kurumaisu"],
-["高齢者 artinya?",["anak","lansia","dokter","keluarga"],1,"高齢者 = koureisha"],
-["認知症 artinya?",["demensia","diabetes","asma","jantung"],0,"認知症 = ninchishou"],
-["血圧 artinya?",["suhu","tekanan darah","denyut","berat"],1,"血圧 = ketsuatsu"],
-["薬 artinya?",["makanan","minuman","obat","vitamin"],2,"薬 = kusuri"]
-);
-</script>
-<script>
-B["SSW Kaigo"].push(
-["体温 artinya?",["suhu tubuh","tekanan darah","denyut","gula darah"],0,"体温 = taion"],
-["脈拍 artinya?",["suhu","denyut nadi","napas","berat"],1,"脈拍 = myakuhaku"],
-["呼吸 artinya?",["napas","batuk","tidur","makan"],0,"呼吸 = kokyuu"],
-["転倒 artinya?",["jatuh","berdiri","duduk","jalan"],0,"転倒 = tentou"],
-["骨折 artinya?",["luka","patah tulang","memar","demam"],1,"骨折 = kossetsu"],
-["発熱 artinya?",["demam","dingin","pusing","mual"],0,"発熱 = hatsunetsu"],
-["痛み artinya?",["gatal","nyeri","bengkak","merah"],1,"痛み = itami"],
-["着替え artinya?",["ganti baju","mandi","makan","tidur"],0,"着替え = kigae"],
-["移動 artinya?",["pindah / bergerak","berhenti","duduk","tidur"],0,"移動 = idou"],
-["記録 artinya?",["catatan","laporan lisan","jadwal","obat"],0,"記録 = kiroku"]
-);
-</script>
-<script>
-B["SSW Kaigo"].push(
-["利用者が転倒しました。まず何をしますか？",["langsung angkat","cek kondisi & lapor","diamkan","beri makan"],1,"cek dulu, jangan langsung angkat"],
-["食事の前に何をしますか？",["cuci tangan","tidur","mandi","olahraga"],0,"cuci tangan sebelum makan"],
-["入浴の水温は約何度？",["20度","30度","40度","60度"],2,"sekitar 40 derajat"],
-["認知症の人に大切なのは？",["marah","tenang & dengarkan","abaikan","teriak"],1,"tenang dan dengarkan"],
-["血圧が高い時どうしますか？",["lapor ke perawat","diamkan","beri kopi","suruh lari"],0,"lapor ke perawat"],
-["車椅子のブレーキはいつかけますか？",["pindah tempat","jalan","makan","tidur"],0,"saat pindah, rem dikunci"],
-["誤嚥 artinya?",["tersedak masuk saluran napas","jatuh","demam","luka"],0,"誤嚥 = goen"],
-["褥瘡 artinya?",["luka tekan / dekubitus","patah tulang","demam","batuk"],0,"褥瘡 = jokusou"],
-["口腔ケア artinya?",["perawatan mulut","perawatan kaki","cuci rambut","ganti baju"],0,"口腔 = mulut"],
-["見守り artinya?",["mengawasi","meninggalkan","memarahi","mengangkat"],0,"見守り = mimamori"]
-);
-</script>
-<script>
-B["SSW Makanan"].push(
-["衛生 artinya?",["kebersihan","bahaya","istirahat","kerja"],0,"衛生 = eisei"],
-["手洗い artinya?",["cuci tangan","cuci piring","cuci baju","mandi"],0,"手洗い = tearai"],
-["消毒 artinya?",["desinfeksi","memasak","memotong","menyimpan"],0,"消毒 = shoudoku"],
-["冷蔵庫 artinya?",["freezer","kulkas","oven","kompor"],1,"冷蔵庫 = reizouko"],
-["冷凍 artinya?",["beku","panas","dingin biasa","kering"],0,"冷凍 = reitou"],
-["賞味期限 artinya?",["tanggal produksi","batas enak dikonsumsi","harga","berat"],1,"賞味期限 = shoumi kigen"],
-["消費期限 artinya?",["batas aman dikonsumsi","tanggal buat","stok","kemasan"],0,"消費期限 = shouhi kigen"],
-["異物 artinya?",["benda asing","bahan","bumbu","air"],0,"異物 = ibutsu"],
-["包装 artinya?",["kemasan","label","kotak","plastik"],0,"包装 = housou"],
-["検品 artinya?",["cek barang","buang barang","hitung uang","kirim barang"],0,"検品 = kenpin"]
-);
-</script>
-<script>
-B["SSW Makanan"].push(
-["原材料 artinya?",["bahan baku","produk jadi","kemasan","label"],0,"原材料 = genzairyou"],
-["加工 artinya?",["pengolahan","penjualan","pengiriman","penyimpanan"],0,"加工 = kakou"],
-["加熱 artinya?",["pemanasan","pendinginan","pembekuan","pengeringan"],0,"加熱 = kanetsu"],
-["冷却 artinya?",["pendinginan","pemanasan","pencampuran","pemotongan"],0,"冷却 = reikyaku"],
-["温度管理 artinya?",["atur suhu","atur waktu","atur stok","atur orang"],0,"温度 = suhu"],
-["食中毒 artinya?",["keracunan makanan","alergi","demam","sakit perut biasa"],0,"食中毒 = shokuchuudoku"],
-["細菌 artinya?",["bakteri","virus saja","jamur saja","debu"],0,"細菌 = saikin"],
-["手袋 artinya?",["sarung tangan","masker","celemek","topi"],0,"手袋 = tebukuro"],
-["マスク artinya?",["masker","sarung tangan","sepatu","kacamata"],0,"マスク = masuku"],
-["エプロン artinya?",["celemek","topi","masker","sarung tangan"],0,"エプロン = epuron"]
-);
-</script>
-<script>
-B["SSW Makanan"].push(
-["仕事の前に何をしますか？",["cuci tangan & cek kesehatan","langsung masak","makan dulu","tidur"],0,"cuci tangan dulu"],
-["体調が悪い時どうしますか？",["tetap kerja diam-diam","lapor atasan","pulang tanpa bilang","minum kopi"],1,"lapor atasan"],
-["冷蔵庫の温度が高い時？",["diamkan","lapor & cek","matikan kulkas","buka pintu"],1,"lapor dan cek"],
-["異物を見つけたら？",["buang diam-diam","lapor atasan","tetap jual","sembunyikan"],1,"wajib lapor"],
-["賞味期限が切れた食品は？",["tetap pakai","jangan pakai, lapor","cuci lalu pakai","bekukan"],1,"jangan dipakai"],
-["アレルギー表示 artinya?",["label alergi","harga","berat","tanggal"],0,"表示 = label"],
-["HACCPは 何のため？",["keamanan pangan","penjualan","iklan","pengiriman"],0,"HACCP = keamanan pangan"],
-["中心温度を測るのはなぜ？",["cek matang & aman","cek rasa","cek warna","cek berat"],0,"suhu tengah harus aman"],
-["作業着 artinya?",["baju kerja","baju tidur","seragam sekolah","jas"],0,"作業着 = sagyougi"],
-["清掃 artinya?",["pembersihan","memasak","mengemas","mengirim"],0,"清掃 = seisou"]
-);
-</script>
-<script>
-B["SSW Pertanian"].push(
-["野菜 artinya?",["sayur","buah","beras","bunga"],0,"野菜 = yasai"],
-["果物 artinya?",["sayur","buah","daun","akar"],1,"果物 = kudamono"],
-["種 artinya?",["benih","tanah","air","pupuk"],0,"種 = tane"],
-["苗 artinya?",["bibit / semai","pohon besar","buah","daun"],0,"苗 = nae"],
-["肥料 artinya?",["pupuk","racun","air","tanah"],0,"肥料 = hiryoo"],
-["農薬 artinya?",["pestisida","pupuk","vitamin","air"],0,"農薬 = nouyaku"],
-["収穫 artinya?",["panen","tanam","siram","potong rumput"],0,"収穫 = shuukaku"],
-["畑 artinya?",["sawah","ladang / kebun","hutan","sungai"],1,"畑 = hatake"],
-["田んぼ artinya?",["ladang","sawah","kebun buah","rumah kaca"],1,"田んぼ = tanbo"],
-["土 artinya?",["tanah","batu","pasir","air"],0,"土 = tsuchi"]
-);
-</script>
-<script>
-B["SSW Pertanian"].push(
-["水やり artinya?",["menyiram","memupuk","memanen","menanam"],0,"水やり = mizuyari"],
-["草取り artinya?",["cabut rumput liar","potong pohon","siram","panen"],0,"草取り = kusatori"],
-["ビニールハウス artinya?",["rumah kaca / greenhouse","gudang","kandang","rumah"],0,"greenhouse"],
-["トラクター artinya?",["traktor","truk","mobil","mesin panen"],0,"トラクター"],
-["出荷 artinya?",["kirim hasil panen","tanam","simpan benih","buang"],0,"出荷 = shukka"],
-["選別 artinya?",["sortir","cuci","kemas","timbang"],0,"選別 = senbetsu"],
-["箱詰め artinya?",["masukkan ke kotak","buka kotak","hitung kotak","buang kotak"],0,"箱詰め = hakozume"],
-["天候 artinya?",["cuaca","musim","tanah","air"],0,"天候 = tenkou"],
-["害虫 artinya?",["hama serangga","burung","tikus","ulat saja"],0,"害虫 = gaichuu"],
-["病気 (tanaman) artinya?",["penyakit tanaman","pupuk","panen","benih"],0,"病気 = byouki"]
-);
-</script>
-<script>
-B["SSW Pertanian"].push(
-["農薬を使う時大切なのは？",["pakai pelindung & ikuti aturan","tanpa masker","sebanyaknya","saat hujan"],0,"safety dulu"],
-["熱中症 artinya?",["heatstroke / kepanasan","flu","luka","alergi"],0,"熱中症 = necchuushou"],
-["暑い日はどうしますか？",["minum air & istirahat","kerja terus","tidak minum","pakai jaket tebal"],0,"hidrasi penting"],
-["収穫した野菜はまず？",["sortir & cek kualitas","langsung buang","jemur seminggu","cuci pakai sabun"],0,"sortir dulu"],
-["機械を使う前に？",["cek keamanan","langsung gas","diamkan","cuci"],0,"cek dulu"],
-["雨の日 畑は？",["licin, hati-hati","lari saja","pakai sandal","tanpa sepatu"],0,"hati-hati licin"],
-["肥料をあげすぎると？",["tanaman rusak","makin bagus terus","tidak apa-apa","buah besar pasti"],0,"kebanyakan pupuk rusak"],
-["種をまく artinya?",["menabur benih","panen","siram","cabut rumput"],0,"種をまく"],
-["実 artinya?",["buah / hasil","daun","akar","batang"],0,"実 = mi"],
-["葉 artinya?",["daun","buah","bunga","akar"],0,"葉 = ha"]
-);
-</script>
-<script>
-B["SSW Kaigo"].push(
-["介護 artinya?",["perawatan lansia","pertanian","masak","bersih-bersih"],0,"介護 = kaigo"],
-["利用者 artinya?",["pengguna layanan / lansia yang dirawat","dokter","keluarga","tetangga"],0,"利用者 = riyousha"],
-["車椅子 artinya?",["kursi roda","tongkat","tempat tidur","meja"],0,"車椅子 = kurumaisu"],
-["杖 artinya?",["tongkat","kursi roda","kacamata","sepatu"],0,"杖 = tsue"],
-["食事介助 artinya?",["bantu makan","bantu mandi","bantu jalan","bantu tidur"],0,"食事介助"],
-["入浴介助 artinya?",["bantu mandi","bantu makan","bantu berpakaian","bantu ke toilet"],0,"入浴介助"],
-["排泄介助 artinya?",["bantu buang air","bantu makan","bantu mandi","bantu jalan"],0,"排泄介助"],
-["移乗 artinya?",["pindah posisi / transfer","tidur","berdiri lama","lari"],0,"移乗 = ijou"],
-["見守り artinya?",["mengawasi / memantau","meninggalkan","memarahi","mengabaikan"],0,"見守り = mimamori"],
-["声かけ artinya?",["menyapa / memberi arahan verbal","berteriak","diam saja","menulis"],0,"声かけ = koekake"]
-);
-</script>
-<script>
-B["SSW Kaigo"].push(
-["認知症 artinya?",["demensia","diabetes","hipertensi","asma"],0,"認知症 = ninchishou"],
-["血圧 artinya?",["tekanan darah","suhu tubuh","denyut nadi","gula darah"],0,"血圧 = ketsuatsu"],
-["体温 artinya?",["suhu tubuh","tekanan darah","berat badan","tinggi badan"],0,"体温 = taion"],
-["脈拍 artinya?",["denyut nadi","napas","suhu","tekanan darah"],0,"脈拍 = myakuhaku"],
-["誤嚥 artinya?",["tersedak / aspirasi makanan","jatuh","luka bakar","pusing"],0,"誤嚥 = goen"],
-["転倒 artinya?",["jatuh","tersedak","demam","muntah"],0,"転倒 = tentou"],
-["床ずれ artinya?",["luka tekan / dekubitus","luka bakar","memar","gatal"],0,"床ずれ = tokodzure"],
-["おむつ artinya?",["popok dewasa","handuk","sarung tangan","masker"],0,"おむつ = omutsu"],
-["手袋 artinya?",["sarung tangan","masker","celemek","topi"],0,"手袋 = tebukuro"],
-["記録 artinya?",["catatan / pencatatan","laporan lisan saja","jadwal","resep"],0,"記録 = kiroku"]
-);
-</script>
-<script>
-B["SSW Kaigo"].push(
-["利用者が転びそうな時？",["segera topang & panggil bantuan","diamkan","suruh jalan sendiri","pergi"],0,"keselamatan dulu"],
-["食事中むせたら？",["hentikan makan, tepuk punggung, lapor","terus suapi","kasih minum banyak","tidurkan"],0,"tersedak hati-hati"],
-["手洗いはいつ？",["sebelum & sesudah perawatan","sehari sekali","tidak perlu","kalau ingat"],0,"cuci tangan wajib"],
-["プライバシー artinya?",["privasi","jadwal","makanan","obat"],0,"privasi lansia dijaga"],
-["自立支援 artinya?",["dukung kemandirian","semua dibantu","larang bergerak","suruh diam"],0,"自立支援 = jiritsu shien"],
-["笑顔 artinya?",["senyum","marah","sedih","lelah"],0,"笑顔 = egao"],
-["ゆっくり artinya?",["perlahan-lahan","cepat","keras","diam"],0,"ゆっくり"],
-["大丈夫ですか artinya?",["anda tidak apa-apa?","selamat pagi","terima kasih","sampai jumpa"],0,"大丈夫ですか"],
-["トイレに行きたい artinya?",["ingin ke toilet","ingin makan","ingin tidur","ingin pulang"],0,"トイレに行きたい"],
-["痛い artinya?",["sakit / nyeri","gatal","panas","dingin"],0,"痛い = itai"]
-);
-</script>
-<script>
-B["SSW Makanan"].push(
-["食品 artinya?",["makanan / produk pangan","minuman saja","obat","kemasan"],0,"食品 = shokuhin"],
-["製造 artinya?",["produksi / pembuatan","penjualan","pengiriman","penyimpanan"],0,"製造 = seizou"],
-["衛生 artinya?",["kebersihan / higiene","kecepatan","rasa","harga"],0,"衛生 = eisei"],
-["手洗い artinya?",["cuci tangan","cuci piring","cuci lantai","cuci baju"],0,"手洗い = tearai"],
-["消毒 artinya?",["disinfeksi / sterilisasi","memasak","membekukan","menggoreng"],0,"消毒 = shoudoku"],
-["冷蔵 artinya?",["pendinginan / kulkas","pembekuan","pemanasan","pengeringan"],0,"冷蔵 = reizou"],
-["冷凍 artinya?",["pembekuan / freezer","pendinginan","pemanasan","pengukusan"],0,"冷凍 = reitou"],
-["賞味期限 artinya?",["tanggal kedaluwarsa rasa terbaik","tanggal produksi","tanggal kirim","nomor lot"],0,"賞味期限"],
-["異物 artinya?",["benda asing / kontaminasi","bahan baku","bumbu","kemasan"],0,"異物 = ibutsu"],
-["検品 artinya?",["pemeriksaan produk","pengemasan","pelabelan","pengiriman"],0,"検品 = kenpin"]
-);
-</script>
-<script>
-B["SSW Makanan"].push(
-["包装 artinya?",["pengemasan","produksi","pemeriksaan","penjualan"],0,"包装"],
-["ラベル artinya?",["label","kotak","plastik","timbangan"],0,"ラベル"],
-["原材料 artinya?",["bahan baku","produk jadi","limbah","kemasan"],0,"原材料"],
-["加熱 artinya?",["pemanasan","pendinginan","pembekuan","pengeringan"],0,"加熱"],
-["冷却 artinya?",["pendinginan","pemanasan","penggorengan","perebusan"],0,"冷却"],
-["細菌 artinya?",["bakteri","virus saja","jamur saja","serangga"],0,"細菌"],
-["食中毒 artinya?",["keracunan makanan","alergi","flu","luka"],0,"食中毒"],
-["アレルギー artinya?",["alergi","keracunan","demam","batuk"],0,"アレルギー"],
-["帽子 artinya?",["topi / penutup kepala","masker","sarung tangan","celemek"],0,"帽子"],
-["マスク artinya?",["masker","topi","sarung tangan","sepatu"],0,"マスク"],
-["爪 artinya?",["kuku","rambut","tangan","jari"],0,"爪 = tsume"],
-["作業前 手洗い wajib?",["ya, sebelum kerja","tidak perlu","setelah saja","sehari sekali"],0,"cuci tangan dulu"],
-["異物を見つけたら？",["hentikan & lapor","diamkan","buang diam-diam","lanjut kerja"],0,"lapor segera"],
-["温度管理 artinya?",["pengelolaan suhu","pengelolaan waktu","hitung stok","cek rasa"],0,"温度管理"],
-["在庫 artinya?",["stok","harga","penjualan","pengiriman"],0,"在庫"],
-["出荷 artinya?",["pengiriman produk","produksi","penyimpanan","pembuangan"],0,"出荷"],
-["清掃 artinya?",["pembersihan","produksi","pengemasan","pemeriksaan"],0,"清掃"],
-["機械 artinya?",["mesin","alat makan","kotak","timbangan saja"],0,"機械"],
-["安全第一 artinya?",["keselamatan utama","cepat utama","rasa utama","harga utama"],0,"安全第一"],
-["報告 artinya?",["laporan","istirahat","jadwal","gaji"],0,"報告"]
-);
-</script>
-<script>
-B["SSW Pengemudi"].push(
-["運転 artinya?",["mengemudi","berjalan","berhenti","parkir"],0,"運転"],
-["免許 artinya?",["SIM / lisensi","KTP","paspor","tiket"],0,"免許"],
-["信号 artinya?",["lampu lalu lintas","rambu nama jalan","klakson","spion"],0,"信号"],
-["交差点 artinya?",["persimpangan","jembatan","terowongan","parkiran"],0,"交差点"],
-["歩行者 artinya?",["pejalan kaki","pengemudi","penumpang","polisi"],0,"歩行者"],
-["横断歩道 artinya?",["zebra cross","trotoar","jalan tol","rel kereta"],0,"横断歩道"],
-["制限速度 artinya?",["batas kecepatan","jarak aman","berat muatan","jam kerja"],0,"制限速度"],
-["シートベルト artinya?",["sabuk pengaman","kursi","setir","rem"],0,"シートベルト"],
-["ブレーキ artinya?",["rem","gas","kopling","klakson"],0,"ブレーキ"],
-["ハンドル artinya?",["setir","rem","spion","lampu"],0,"ハンドル"],
-["ミラー artinya?",["spion / cermin","lampu","ban","pintu"],0,"ミラー"],
-["タイヤ artinya?",["ban","mesin","rem","setir"],0,"タイヤ"],
-["燃料 artinya?",["bahan bakar","oli","air radiator","listrik saja"],0,"燃料"],
-["駐車 artinya?",["parkir","berhenti darurat","putar balik","menyalip"],0,"駐車"],
-["右折 artinya?",["belok kanan","belok kiri","lurus","mundur"],0,"右折"],
-["左折 artinya?",["belok kiri","belok kanan","lurus","berhenti"],0,"左折"],
-["直進 artinya?",["lurus","belok","mundur","parkir"],0,"直進"],
-["追い越し artinya?",["menyalip","parkir","berhenti","mundur"],0,"追い越し"],
-["事故 artinya?",["kecelakaan","kemacetan","perbaikan jalan","hujan"],0,"事故"],
-["渋滞 artinya?",["kemacetan","kecelakaan","jalan kosong","parkir"],0,"渋滞"],
-["乗客 artinya?",["penumpang","pengemudi","pejalan kaki","petugas"],0,"乗客"],
-["荷物 artinya?",["barang / muatan","penumpang","tiket","peta"],0,"荷物"],
-["配送 artinya?",["pengantaran / distribusi","produksi","perbaikan","parkir"],0,"配送"],
-["点検 artinya?",["pemeriksaan kendaraan","cuci mobil","isi bensin","ganti ban saja"],0,"点検"],
-["飲酒運転 artinya?",["mengemudi mabuk","mengemudi malam","mengemudi jauh","mengemudi pelan"],0,"dilarang keras"],
-["居眠り運転 artinya?",["mengemudi mengantuk","mengemudi cepat","mengemudi mabuk","mengemudi malam"],0,"bahaya"],
-["車間距離 artinya?",["jarak antar kendaraan","kecepatan","lebar jalan","panjang mobil"],0,"車間距離"],
-["雨の日は？",["pelan & jarak lebih jauh","ngebut","rem mendadak","lampu mati"],0,"jalan licin"],
-["緊急 artinya?",["darurat","biasa","libur","istirahat"],0,"緊急"],
-["安全運転 artinya?",["mengemudi aman","mengemudi cepat","mengemudi jauh","mengemudi malam"],0,"安全運転"]
-);
-</script>
-<script>
-B["SSW Otomotif"].push(
-["整備 artinya?",["perawatan / servis kendaraan","cuci mobil","jual mobil","parkir"],0,"整備"],
-["エンジン artinya?",["mesin","ban","rem","lampu"],0,"エンジン"],
-["オイル artinya?",["oli","bensin","air","udara"],0,"オイル"],
-["ブレーキ artinya?",["rem","gas","setir","kopling"],0,"ブレーキ"],
-["タイヤ artinya?",["ban","velg saja","rem","mesin"],0,"タイヤ"],
-["バッテリー artinya?",["aki / baterai","lampu","bensin","oli"],0,"バッテリー"],
-["工具 artinya?",["perkakas / alat","suku cadang","oli","ban"],0,"工具"],
-["点検 artinya?",["pemeriksaan","perbaikan besar","pengecatan","pencucian"],0,"点検"],
-["修理 artinya?",["perbaikan","pemeriksaan saja","penjualan","parkir"],0,"修理"],
-["交換 artinya?",["penggantian","pembersihan","pemeriksaan","pengecatan"],0,"交換"],
-["部品 artinya?",["suku cadang","perkakas","oli","bensin"],0,"部品"],
-["故障 artinya?",["kerusakan / mogok","perawatan rutin","cuci","parkir"],0,"故障"],
-["異音 artinya?",["bunyi tidak normal","bau aneh","getaran saja","asap"],0,"異音"],
-["漏れ artinya?",["kebocoran","kerusakan rem","ban kempes","lampu mati"],0,"漏れ"],
-["締める artinya?",["mengencangkan","melonggarkan","melepas","memotong"],0,"締める"],
-["緩める artinya?",["melonggarkan","mengencangkan","memasang","mengelas"],0,"緩める"],
-["ボルト artinya?",["baut","mur saja","paku","kabel"],0,"ボルト"],
-["ナット artinya?",["mur","baut","ring saja","sekrup kayu"],0,"ナット"],
-["ジャッキ artinya?",["dongkrak","kunci pas","obeng","tang"],0,"ジャッキ"],
-["リフト artinya?",["lift pengangkat mobil","tangga","dongkrak kecil","derek"],0,"リフト"],
-["排気 artinya?",["gas buang / knalpot","udara masuk","bensin","oli"],0,"排気"],
-["冷却水 artinya?",["air pendingin radiator","oli mesin","bensin","air wiper"],0,"冷却水"],
-["ワイパー artinya?",["wiper kaca","spion","lampu","klakson"],0,"ワイパー"],
-["ライト artinya?",["lampu","klakson","spion","rem"],0,"ライト"],
-["車検 artinya?",["inspeksi kendaraan berkala","SIM","asuransi saja","pajak saja"],0,"車検"],
-["作業前に？",["cek keamanan & alat","langsung bongkar","tanpa sarung tangan","mesin menyala terus"],0,"safety dulu"],
-["火気厳禁 artinya?",["dilarang api / rokok","dilarang parkir","dilarang masuk","dilarang foto"],0,"火気厳禁"],
-["記録 artinya?",["catatan servis","tagihan saja","jadwal libur","resep"],0,"記録"],
-["お客様 artinya?",["pelanggan","mekanik","bos","tetangga"],0,"お客様"],
-["完了 artinya?",["selesai","mulai","istirahat","gagal"],0,"完了"]
-);
-</script>
-<script>
-B["SSW Aviation"].push(
-["空港 artinya?",["bandara","stasiun","pelabuhan","terminal bus"],0,"空港"],
-["飛行機 artinya?",["pesawat","kereta","kapal","bus"],0,"飛行機"],
-["乗客 artinya?",["penumpang","pilot","petugas darat","mekanik"],0,"乗客"],
-["荷物 artinya?",["bagasi / barang","tiket","paspor","kursi"],0,"荷物"],
-["手荷物 artinya?",["bagasi kabin / bawaan tangan","bagasi tercatat","kargo","pos"],0,"手荷物"],
-["搭乗 artinya?",["naik pesawat / boarding","turun pesawat","check-in saja","parkir pesawat"],0,"搭乗"],
-["搭乗券 artinya?",["boarding pass","paspor","visa","tiket bus"],0,"搭乗券"],
-["出発 artinya?",["keberangkatan","kedatangan","pembatalan","penundaan"],0,"出発"],
-["到着 artinya?",["kedatangan","keberangkatan","transit","pembatalan"],0,"到着"],
-["遅延 artinya?",["penundaan / delay","pembatalan","tepat waktu","keberangkatan awal"],0,"遅延"],
-["欠航 artinya?",["pembatalan penerbangan","delay","transit","boarding"],0,"欠航"],
-["滑走路 artinya?",["landasan pacu","apron","terminal","menara"],0,"滑走路"],
-["駐機場 artinya?",["apron / tempat parkir pesawat","landasan","terminal","hanggar saja"],0,"駐機場"],
-["地上作業 artinya?",["pekerjaan darat / ground handling","terbang","check-in saja","keamanan saja"],0,"地上作業"],
-["貨物 artinya?",["kargo","penumpang","bagasi kabin","makanan"],0,"貨物"],
-["仕分け artinya?",["penyortiran bagasi","pemeriksaan tiket","pembersihan kabin","pengisian bahan bakar"],0,"仕分け"],
-["清掃 artinya?",["pembersihan","penyortiran","pengangkutan","pemeriksaan"],0,"清掃"],
-["機内 artinya?",["dalam kabin pesawat","bandara","landasan","terminal"],0,"機内"],
-["安全 artinya?",["keselamatan","kecepatan","kenyamanan saja","harga"],0,"安全"],
-["確認 artinya?",["konfirmasi / pengecekan","pembatalan","penundaan","laporan saja"],0,"確認"],
-["案内 artinya?",["panduan / informasi","tiket","bagasi","jadwal saja"],0,"案内"],
-["車椅子 artinya?",["kursi roda","tongkat","tandu","kursi tunggu"],0,"車椅子"],
-["忘れ物 artinya?",["barang tertinggal","bagasi hilang saja","tiket hilang","paspor"],0,"忘れ物"],
-["危険物 artinya?",["barang berbahaya","makanan","pakaian","buku"],0,"危険物"],
-["燃料 artinya?",["bahan bakar pesawat","air","oli saja","listrik"],0,"燃料"],
-["整備 artinya?",["perawatan pesawat","pembersihan kabin saja","check-in","boarding"],0,"整備"],
-["制服 artinya?",["seragam","topi saja","sepatu","tas"],0,"制服"],
-["時間厳守 artinya?",["tepat waktu ketat","bebas waktu","istirahat lama","pulang awal"],0,"時間厳守"],
-["報告 artinya?",["laporan","istirahat","jadwal","seragam"],0,"報告"],
-["お客様 artinya?",["pelanggan / penumpang","pilot saja","mekanik","petugas"],0,"お客様"]
-);
-</script>
-<script>
-B["JFT Simulasi 1"]=B["JFT Simulasi 1"]||[];
-B["JFT Simulasi 1"].push(
+tambah("JFT Simulasi 1",[
 ["わたしは インドネシア___ きました。",["から","へ","に","で"],0,"dari = から"],
 ["きのう 友だち___ 映画を 見ました。",["と","に","へ","から"],0,"bersama = と"],
 ["学校___ バスで 行きます。",["へ","を","が","と"],0,"ke = へ"],
 ["へやに テレビが ___。",["あります","います","します","きます"],0,"benda = あります"],
 ["教室に 学生が ___。",["います","あります","します","なります"],0,"orang = います"],
-["毎朝 6時に ___。",["起きます","寝ます","帰ります","休みます"],0,"bangun = 起きます"],
+["毎朝 6時に ___。",["起きます","寝ます","帰ります","休みます"],0,"bangun"],
 ["パンを ___。",["食べます","飲みます","読みます","聞きます"],0,"makan roti"],
 ["水を ___。",["飲みます","食べます","書きます","見ます"],0,"minum air"],
-["本を ___。",["読みます","飲みます","聞きます","話します"],0,"membaca buku"],
-["音楽を ___。",["聞きます","読みます","書きます","食べます"],0,"mendengar musik"],
-["きのう 雨が ___。",["降りました","降ります","降りません","降って"],0,"past tense"],
-["明日 東京へ ___。",["行きます","行きました","行って","行かないで"],0,"besok = future"],
+["本を ___。",["読みます","飲みます","聞きます","話します"],0,"membaca"],
+["音楽を ___。",["聞きます","読みます","書きます","食べます"],0,"mendengar"],
+["きのう 雨が ___。",["降りました","降ります","降りません","降って"],0,"lampau"],
+["明日 東京へ ___。",["行きます","行きました","行って","行かないで"],0,"besok"],
 ["この 本は ___ です。",["高い","高く","高さ","高かったら"],0,"mahal"],
 ["今日は 昨日より ___ です。",["暑い","暑く","暑さ","暑いに"],0,"lebih panas"],
 ["日本語が 少し ___。",["話せます","話しますか","話して","話した"],0,"bisa bicara"],
@@ -420,451 +88,366 @@ B["JFT Simulasi 1"].push(
 ["頭が ___ です。",["痛い","痛く","痛さ","痛いに"],0,"sakit kepala"],
 ["薬を ___ ください。",["飲んで","飲まないで","飲んでも","飲むと"],0,"minumlah obat"],
 ["窓を ___ ください。",["開けて","開けないで","開けても","開けると"],0,"bukalah jendela"],
-["手紙を 書く___、ペンが 必要です。",["とき","から","まで","より"],0,"saat menulis"],
 ["忙しい___、手伝って ください。",["から","まで","より","ほど"],0,"karena sibuk"],
-["駅___ 歩いて 5分です。",["から","まで","へ","に"],0,"dari stasiun"],
 ["9時___ 5時まで 働きます。",["から","まで","に","へ"],0,"dari jam 9"],
 ["兄は わたし___ 背が 高いです。",["より","から","まで","ほど"],0,"lebih dari saya"],
-["この 店は 安くて ___ です。",["おいしい","おいしく","おいしさ","おいしいに"],0,"murah dan enak"],
 ["映画を 見た___、家へ 帰りました。",["あとで","まえに","ながら","とき"],0,"setelah nonton"],
 ["ごはんを 食べる___、手を 洗います。",["まえに","あとで","ながら","から"],0,"sebelum makan"],
 ["音楽を 聞き___、勉強します。",["ながら","あとで","まえに","から"],0,"sambil dengar"],
-["雨が 降ったら、___。",["行きません","行きます","行きました","行って"],0,"kalau hujan tidak pergi"],
-["安かったら、___。",["買います","買いませんでした","買って","買わないで"],0,"kalau murah beli"],
+["雨が 降ったら、___。",["行きません","行きます","行きました","行って"],0,"kalau hujan"],
 ["日本へ 行く___、日本語を 勉強します。",["ために","ながら","あとで","より"],0,"untuk pergi"],
-["健康の___、運動します。",["ために","ながら","まで","ほど"],0,"untuk kesehatan"],
-["先生に 質問___ いいですか。",["しても","しては","しないで","すると"],0,"boleh bertanya?"],
 ["もう 昼ごはんを ___。",["食べました","食べます","食べて","食べないで"],0,"sudah makan"],
 ["まだ レポートを ___。",["書いていません","書きました","書きます","書いて"],0,"belum menulis"],
 ["今 雨が ___。",["降っています","降りましたか","降ってください","降らないで"],0,"sedang hujan"],
 ["ドアが ___。",["開いています","開けてください","開けますか","開けないで"],0,"pintu terbuka"],
-["電車に ___ そうです。",["遅れ","遅れて","遅れたら","遅れないで"],0,"sepertinya terlambat"],
-["明日 雨が 降る___ です。",["そう","よう","みたいに","らしいく"],0,"katanya akan hujan"],
+["明日 雨が 降る___ です。",["そう","よう","みたいに","らしいく"],0,"katanya hujan"],
 ["店員: いらっしゃいませ。客: ___。",["これを ください","ただいま","おやすみ","いってきます"],0,"di toko"],
-["A: すみません、駅は どこですか。B: ___。",["あそこです","ありがとう","さようなら","いただきます"],0,"tanya lokasi"],
-["A: お元気ですか。B: ___。",["はい、元気です","はい、行きます","いいえ、食べます","はい、高いです"],0,"apa kabar"],
 ["食べる前に 言う言葉は？",["いただきます","ごちそうさま","ただいま","おかえり"],0,"sebelum makan"],
 ["食べたあとに 言う言葉は？",["ごちそうさまでした","いただきます","いってきます","ただいま"],0,"sesudah makan"],
-["家に 帰ったとき 言う言葉は？",["ただいま","いってきます","いただきます","おやすみ"],0,"pulang ke rumah"],
+["家に 帰ったときは？",["ただいま","いってきます","いただきます","おやすみ"],0,"pulang"],
 ["寝る前に 言う言葉は？",["おやすみなさい","おはよう","こんにちは","ありがとう"],0,"sebelum tidur"],
-["【読解】田中さんは 毎朝 7時に 起きて、8時に 家を 出ます。家を 出るのは 何時ですか。",["8時","7時","9時","6時"],0,"baca teksnya"]
-);
-</script>
-<script>
-B["Bedah Pola JFT"]=B["Bedah Pola JFT"]||[];
-B["Bedah Pola JFT"].push(
-["【Pola 1 Partikel】日本___ 行きます。",["へ","を","が","と"],0,"tujuan = へ/に"],
-["【Pola 2 あります/います】猫が ___。",["います","あります","します","なります"],0,"makhluk hidup = います"],
-["【Pola 3 て形】食べて ___ いいですか。",["も","は","が","を"],0,"boleh = てもいい"],
-["【Pola 4 ない形】ここに 入ら___ ください。",["ないで","なくて","なかった","ないに"],0,"jangan = ないでください"],
-["【Pola 5 た形】日本へ 行った___ あります。",["ことが","ことを","ことがに","ことへ"],0,"pernah = たことがある"],
-["【Pola 6 比較】バスより 電車の___ 速いです。",["ほうが","ほど","くらい","だけ"],0,"lebih = のほうが"],
-["【Pola 7 たら】安かったら ___。",["買います","買いました","買って","買わないで"],0,"kalau = たら"],
-["【Pola 8 ために】合格する___ 勉強します。",["ために","ながら","あとで","より"],0,"tujuan = ために"],
-["【Pola 9 ながら】歩き___ 電話します。",["ながら","あとで","まえに","から"],0,"sambil = ながら"],
-["【Pola 10 そう】雨が 降り___ です。",["そう","よう","らしいに","みたいで"],0,"kelihatannya = そう"],
-["【Pola 11 会話】店で: これを ___。",["ください","ありがとうございますか","ただいま","おやすみ"],0,"minta barang = ください"],
-["【Pola 1】友だち___ 話します。",["と","へ","を","から"],0,"dengan teman = と"],
-["【Pola 3】窓を 開けて ___。",["ください","いいですか","あります","います"],0,"tolong = てください"],
-["【Pola 5】寿司を 食べた___ ありますか。",["ことが","ことを","ことへ","ことに"],0,"pernah makan?"],
-["【Pola 7】雨が 降ったら ___。",["家に います","出かけました","出かけて","出かけないで"],0,"kalau hujan di rumah"]
-);
-</script>
-<script>
-B["JFT Simulasi 2"]=B["JFT Simulasi 2"]||[];
-B["JFT Simulasi 2"].push(
+["【読解】田中さんは 7時に 起きて、8時に 家を 出ます。家を 出るのは？",["8時","7時","9時","6時"],0,"baca teks"]
+]);
+tambah("JFT Simulasi 2",[
 ["わたしは 学生___。",["です","ます","ました","ません"],0,"です"],
 ["これは わたし___ 本です。",["の","を","へ","と"],0,"milik = の"],
 ["机の 上___ 本が あります。",["に","へ","を","と"],0,"di atas meja"],
 ["毎晩 テレビを ___。",["見ます","見ましたか","見て","見ないで"],0,"menonton"],
-["きのう どこへ ___ か。",["行きました","行きます","行って","行かないで"],0,"kemarin ke mana"],
+["きのう どこへ ___ か。",["行きました","行きます","行って","行かないで"],0,"kemarin"],
 ["日本語は 難しい___、おもしろいです。",["ですが","から","まで","より"],0,"tetapi"],
-["コーヒー___ 紅茶が いいですか。",["と","や","も","か"],0,"atau: コーヒーか紅茶"],
-["りんご___ みかんを 買いました。",["と","へ","に","で"],0,"dan"],
 ["バス___ 学校へ 行きます。",["で","を","が","と"],0,"naik bus = で"],
-["日本語___ 話して ください。",["で","を","へ","に"],0,"dengan bahasa Jepang"],
 ["3時___ 会いましょう。",["に","へ","を","で"],0,"jam 3"],
-["月曜日___ 試験が あります。",["に","へ","を","と"],0,"hari Senin"],
 ["部屋を 掃除___ ください。",["して","しないで","しても","すると"],0,"tolong bersihkan"],
-["ここに 名前を 書いて ___。",["ください","いいです","あります","います"],0,"tolong tulis"],
 ["写真を 撮ら___ ください。",["ないで","なくて","なかった","ないに"],0,"jangan foto"],
-["もう 宿題を ___ か。",["しました","しますか","して","しないで"],0,"sudah kerjakan?"],
 ["まだ 食べて ___。",["いません","いますか","ください","いいです"],0,"belum makan"],
 ["今 電話で 話して ___。",["います","あります","ください","いいです"],0,"sedang bicara"],
 ["富士山に 登った___ あります。",["ことが","ことを","ことへ","ことに"],0,"pernah naik"],
-["映画を 見に ___。",["行きます","見ます","します","なります"],0,"pergi untuk nonton"],
-["買い物に 行く___、かばんを 持って 行きます。",["とき","から","まで","より"],0,"saat belanja"],
+["映画を 見に ___。",["行きます","見ます","します","なります"],0,"pergi nonton"],
 ["寒い___、コートを 着ます。",["から","まで","より","ほど"],0,"karena dingin"],
-["駅まで 歩いて ___ 分です。",["10","10時","10日","10月"],0,"10 menit"],
-["この 服は あの 服___ 安いです。",["より","から","まで","ほど"],0,"lebih murah dari"],
-["クラスで 田中さんが いちばん ___ です。",["背が 高い","背が 高く","背が 高さ","背が 高いに"],0,"paling tinggi"],
+["この 服は あの 服___ 安いです。",["より","から","まで","ほど"],0,"lebih murah"],
 ["歌を 歌い___ 踊ります。",["ながら","あとで","まえに","から"],0,"sambil nyanyi"],
-["仕事が 終わった___、飲みに 行きます。",["あとで","まえに","ながら","より"],0,"setelah kerja"],
 ["寝る___、歯を 磨きます。",["まえに","あとで","ながら","から"],0,"sebelum tidur"],
-["時間が あったら、___。",["遊びに 来て ください","来ました","来て","来ないで"],0,"kalau ada waktu"],
 ["医者に なる___ 勉強します。",["ために","ながら","あとで","より"],0,"untuk jadi dokter"],
 ["日本語が 上手に ___。",["なりました","なりますか","なって","ならないで"],0,"jadi mahir"],
-["部屋が きれいに ___。",["なりました","します","あります","います"],0,"jadi bersih"],
 ["この ケーキは おいし___ です。",["そう","よう","らしいに","みたいで"],0,"kelihatan enak"],
-["明日 晴れる___ です。",["そう","よう","みたいに","らしいく"],0,"katanya cerah"],
 ["A: ありがとうございます。B: ___。",["どういたしまして","いただきます","ただいま","おやすみ"],0,"sama-sama"],
-["A: すみません。B: ___。",["はい、何ですか","さようなら","いただきます","おかえり"],0,"ya ada apa"],
 ["朝の あいさつは？",["おはようございます","こんばんは","おやすみ","さようなら"],0,"pagi"],
 ["夜の あいさつは？",["こんばんは","おはよう","こんにちは","ただいま"],0,"malam"],
-["【読解】山田さんは 土曜日に 映画を 見て、日曜日に 買い物を しました。買い物は 何曜日ですか。",["日曜日","土曜日","月曜日","金曜日"],0,"baca teks"],
-["【読解】この 店は 9時から 6時まで 開いています。何時に 閉まりますか。",["6時","9時","5時","7時"],0,"tutup jam 6"]
-);
-</script>
-<script>
-B["JFT Simulasi 3"]=B["JFT Simulasi 3"]||[];
-B["JFT Simulasi 3"].push(
-["あの 人は 先生___。",["です","ます","ました","ません"],0,"です"],
+["【読解】土曜日に 映画、日曜日に 買い物。買い物は？",["日曜日","土曜日","月曜日","金曜日"],0,"baca teks"],
+["【読解】店は 9時から 6時まで。閉まるのは？",["6時","9時","5時","7時"],0,"tutup jam 6"]
+]);
+tambah("JFT Simulasi 3",[
 ["母___ 手紙を 書きます。",["に","へ","を","で"],0,"kepada ibu"],
 ["友だち___ プレゼントを もらいました。",["から","へ","を","で"],0,"dari teman"],
 ["公園___ 散歩します。",["を","へ","に","と"],0,"jalan di taman"],
-["橋___ 渡ります。",["を","へ","に","で"],0,"menyeberangi jembatan"],
 ["電車___ 降ります。",["を","へ","に","で"],0,"turun kereta"],
 ["バス___ 乗ります。",["に","を","へ","で"],0,"naik bus"],
-["椅子___ 座ります。",["に","を","へ","で"],0,"duduk di kursi"],
 ["日本___ 住んで います。",["に","へ","を","で"],0,"tinggal di Jepang"],
 ["会社___ 働いて います。",["で","へ","を","に"],0,"kerja di perusahaan"],
 ["きのうは 雨___。",["でした","です","ます","ません"],0,"kemarin hujan"],
-["明日は 休み___。",["です","でした","ます","ました"],0,"besok libur"],
-["この 問題は 簡単___ ありません。",["では","には","へは","とは"],0,"tidak mudah"],
-["今日は あまり 暑く ___。",["ありません","です","ます","でした"],0,"tidak terlalu panas"],
 ["もっと ゆっくり 話して ___。",["ください","いいです","あります","います"],0,"tolong pelan"],
 ["ここで 待って ___ いいですか。",["も","は","が","を"],0,"boleh menunggu?"],
-["ドアを 閉め___ ください。",["ないで","なくて","なかった","ないに"],0,"jangan tutup"],
-["もう 切符を 買い___。",["ました","ますか","て","ないで"],0,"sudah beli tiket"],
-["まだ 決めて ___。",["いません","いますか","ください","いいです"],0,"belum memutuskan"],
-["今 本を 読んで ___。",["います","あります","ください","いいです"],0,"sedang membaca"],
+["もう 切符を 買い___。",["ました","ますか","て","ないで"],0,"sudah beli"],
 ["海で 泳いだ___ あります。",["ことが","ことを","ことへ","ことに"],0,"pernah berenang"],
-["手紙を 出しに ___。",["行きます","出します","します","なります"],0,"pergi kirim surat"],
-["日本に 来た___、日本語を 勉強して います。",["ときから","ながら","より","ほど"],0,"sejak datang"],
-["病気___、学校を 休みました。",["で","へ","を","と"],0,"karena sakit"],
-["家から 駅まで 自転車で ___ 分です。",["15","15時","15日","15月"],0,"15 menit"],
 ["兄より 弟の___ 背が 高いです。",["ほうが","ほど","くらい","だけ"],0,"adik lebih tinggi"],
-["この 中で いちばん 好きなのは ___ です。",["寿司","寿司に","寿司へ","寿司で"],0,"paling suka sushi"],
 ["テレビを 見___ ごはんを 食べます。",["ながら","あとで","まえに","から"],0,"sambil nonton"],
-["映画が 終わった___、帰りました。",["あとで","まえに","ながら","より"],0,"setelah film"],
 ["出かける___、電気を 消します。",["まえに","あとで","ながら","から"],0,"sebelum keluar"],
-["お金が あったら、旅行___。",["します","しました","して","しないで"],0,"kalau ada uang"],
 ["日本で 働く___、日本語が 必要です。",["ために","ながら","あとで","より"],0,"untuk kerja"],
-["春に ___、暖かく なります。",["なると","なって","なったらに","ならないで"],0,"kalau musim semi"],
 ["雨が やみ___ です。",["そう","よう","らしいに","みたいで"],0,"kelihatan reda"],
-["彼は 学生___ です。",["みたい","そうに","ようで","らしいく"],0,"sepertinya mahasiswa"],
-["A: いってきます。B: ___。",["いってらっしゃい","ただいま","おかえり","いただきます"],0,"hati-hati di jalan"],
-["A: ただいま。B: ___。",["おかえりなさい","いってきます","いただきます","おやすみ"],0,"selamat datang pulang"],
+["A: いってきます。B: ___。",["いってらっしゃい","ただいま","おかえり","いただきます"],0,"hati-hati"],
+["A: ただいま。B: ___。",["おかえりなさい","いってきます","いただきます","おやすみ"],0,"selamat pulang"],
 ["店員: 何名様ですか。客: ___。",["2人です","2時です","2つです","2日です"],0,"2 orang"],
-["【読解】鈴木さんは 毎週 水曜日と 金曜日に 日本語を 勉強します。週に 何回ですか。",["2回","1回","3回","毎日"],0,"2 kali seminggu"],
-["【読解】バスは 10分ごとに 来ます。今 3時です。次の バスは 何時ですか。",["3時10分","3時5分","3時20分","4時"],0,"10 menit lagi"]
-);
+["【読解】水曜日と 金曜日に 勉強します。週に 何回？",["2回","1回","3回","毎日"],0,"2 kali"],
+["【読解】バスは 10分ごとに 来ます。今 3時。次は？",["3時10分","3時5分","3時20分","4時"],0,"10 menit lagi"]
+]);
+tambah("Bedah Pola JFT",[
+["【Partikel】日本___ 行きます。",["へ","を","が","と"],0,"tujuan = へ"],
+["【あります/います】猫が ___。",["います","あります","します","なります"],0,"makhluk hidup"],
+["【て形】食べて ___ いいですか。",["も","は","が","を"],0,"boleh = てもいい"],
+["【ない形】ここに 入ら___ ください。",["ないで","なくて","なかった","ないに"],0,"jangan"],
+["【た形】日本へ 行った___ あります。",["ことが","ことを","ことに","ことへ"],0,"pernah"],
+["【比較】バスより 電車の___ 速いです。",["ほうが","ほど","くらい","だけ"],0,"lebih"],
+["【たら】安かったら ___。",["買います","買いました","買って","買わないで"],0,"kalau"],
+["【ために】合格する___ 勉強します。",["ために","ながら","あとで","より"],0,"tujuan"],
+["【ながら】歩き___ 電話します。",["ながら","あとで","まえに","から"],0,"sambil"],
+["【そう】雨が 降り___ です。",["そう","よう","らしいに","みたいで"],0,"kelihatannya"]
+]);
 </script>
 <script>
-B["Drill Hari 1 Perkenalan"]=B["Drill Hari 1 Perkenalan"]||[];
-B["Drill Hari 1 Perkenalan"].push(
+tambah("SSW Kaigo",[
+["介護 artinya?",["perawatan lansia","pabrik","pertanian","makanan"],0,"kaigo"],
+["利用者 artinya?",["pengguna layanan","keluarga","dokter","teman"],0,"riyousha"],
+["食事 artinya?",["makan","mandi","tidur","jalan"],0,"shokuji"],
+["入浴 artinya?",["mandi","makan","ganti baju","obat"],0,"nyuuyoku"],
+["排泄 artinya?",["buang air","makan","tidur","olahraga"],0,"haisetsu"],
+["車椅子 artinya?",["kursi roda","tongkat","tempat tidur","meja"],0,"kurumaisu"],
+["杖 artinya?",["tongkat","kursi roda","kacamata","sepatu"],0,"tsue"],
+["高齢者 artinya?",["lansia","anak","dokter","keluarga"],0,"koureisha"],
+["認知症 artinya?",["demensia","diabetes","asma","jantung"],0,"ninchishou"],
+["血圧 artinya?",["tekanan darah","suhu","denyut","berat"],0,"ketsuatsu"],
+["体温 artinya?",["suhu tubuh","tekanan darah","denyut","gula darah"],0,"taion"],
+["脈拍 artinya?",["denyut nadi","suhu","napas","berat"],0,"myakuhaku"],
+["呼吸 artinya?",["napas","batuk","tidur","makan"],0,"kokyuu"],
+["転倒 artinya?",["jatuh","berdiri","duduk","jalan"],0,"tentou"],
+["骨折 artinya?",["patah tulang","luka","memar","demam"],0,"kossetsu"],
+["発熱 artinya?",["demam","dingin","pusing","mual"],0,"hatsunetsu"],
+["痛み artinya?",["nyeri","gatal","bengkak","merah"],0,"itami"],
+["着替え artinya?",["ganti baju","mandi","makan","tidur"],0,"kigae"],
+["移動 artinya?",["pindah / bergerak","berhenti","duduk","tidur"],0,"idou"],
+["記録 artinya?",["catatan","jadwal","obat","laporan lisan"],0,"kiroku"],
+["薬 artinya?",["obat","makanan","minuman","vitamin"],0,"kusuri"],
+["誤嚥 artinya?",["tersedak ke saluran napas","jatuh","demam","luka"],0,"goen"],
+["床ずれ artinya?",["luka tekan","luka bakar","memar","gatal"],0,"tokodzure"],
+["おむつ artinya?",["popok dewasa","handuk","masker","sarung tangan"],0,"omutsu"],
+["見守り artinya?",["mengawasi","meninggalkan","memarahi","mengabaikan"],0,"mimamori"],
+["声かけ artinya?",["menyapa / arahan verbal","berteriak","diam saja","menulis"],0,"koekake"],
+["利用者が転倒しました。まず？",["cek kondisi & lapor","langsung angkat","diamkan","beri makan"],0,"cek dulu"],
+["食事の前に何をしますか？",["cuci tangan","tidur","mandi","olahraga"],0,"cuci tangan"],
+["入浴の水温は約何度？",["40度","20度","30度","60度"],0,"sekitar 40"],
+["認知症の人に大切なのは？",["tenang & dengarkan","marah","abaikan","teriak"],0,"tenang"],
+["血圧が高い時？",["lapor ke perawat","diamkan","beri kopi","suruh lari"],0,"lapor"],
+["車椅子のブレーキはいつ？",["saat pindah tempat","saat jalan","saat makan","saat tidur"],0,"rem dikunci"],
+["口腔ケア artinya?",["perawatan mulut","perawatan kaki","cuci rambut","ganti baju"],0,"mulut"],
+["自立支援 artinya?",["dukung kemandirian","semua dibantu","larang bergerak","suruh diam"],0,"jiritsu shien"],
+["大丈夫ですか artinya?",["anda tidak apa-apa?","selamat pagi","terima kasih","sampai jumpa"],0,"daijoubu"],
+["トイレに行きたい artinya?",["ingin ke toilet","ingin makan","ingin tidur","ingin pulang"],0,"toilet"]
+]);
+tambah("SSW Makanan",[
+["食品 artinya?",["makanan / pangan","minuman saja","obat","kemasan"],0,"shokuhin"],
+["製造 artinya?",["produksi","penjualan","pengiriman","penyimpanan"],0,"seizou"],
+["衛生 artinya?",["kebersihan / higiene","kecepatan","rasa","harga"],0,"eisei"],
+["手洗い artinya?",["cuci tangan","cuci piring","cuci lantai","cuci baju"],0,"tearai"],
+["消毒 artinya?",["disinfeksi","memasak","membekukan","menggoreng"],0,"shoudoku"],
+["冷蔵 artinya?",["pendinginan / kulkas","pembekuan","pemanasan","pengeringan"],0,"reizou
+["冷凍 artinya?",["pembekuan / freezer","pendinginan","pemanasan","pengukusan"],0,"reitou"],
+["賞味期限 artinya?",["batas enak dikonsumsi","tanggal produksi","tanggal kirim","nomor lot"],0,"shoumi kigen"],
+["消費期限 artinya?",["batas aman dikonsumsi","tanggal buat","stok","kemasan"],0,"shouhi kigen"],
+["異物 artinya?",["benda asing","bahan baku","bumbu","kemasan"],0,"ibutsu"],
+["検品 artinya?",["pemeriksaan produk","pengemasan","pelabelan","pengiriman"],0,"kenpin"],
+["包装 artinya?",["pengemasan","produksi","pemeriksaan","penjualan"],0,"housou"],
+["原材料 artinya?",["bahan baku","produk jadi","limbah","kemasan"],0,"genzairyou"],
+["加工 artinya?",["pengolahan","penjualan","pengiriman","penyimpanan"],0,"kakou"],
+["加熱 artinya?",["pemanasan","pendinginan","pembekuan","pengeringan"],0,"kanetsu"],
+["冷却 artinya?",["pendinginan","pemanasan","penggorengan","perebusan"],0,"reikyaku"],
+["細菌 artinya?",["bakteri","virus saja","jamur saja","serangga"],0,"saikin"],
+["食中毒 artinya?",["keracunan makanan","alergi","flu","luka"],0,"shokuchuudoku"],
+["アレルギー artinya?",["alergi","keracunan","demam","batuk"],0,"arerugii"],
+["手袋 artinya?",["sarung tangan","masker","celemek","topi"],0,"tebukuro"],
+["帽子 artinya?",["topi penutup kepala","masker","sarung tangan","celemek"],0,"boushi"],
+["マスク artinya?",["masker","topi","sarung tangan","sepatu"],0,"masuku"],
+["エプロン artinya?",["celemek","topi","masker","sarung tangan"],0,"epuron"],
+["爪 artinya?",["kuku","rambut","tangan","jari"],0,"tsume"],
+["温度管理 artinya?",["pengelolaan suhu","pengelolaan waktu","hitung stok","cek rasa"],0,"suhu"],
+["在庫 artinya?",["stok","harga","penjualan","pengiriman"],0,"zaiko"],
+["出荷 artinya?",["pengiriman produk","produksi","penyimpanan","pembuangan"],0,"shukka"],
+["清掃 artinya?",["pembersihan","produksi","pengemasan","pemeriksaan"],0,"seisou"],
+["機械 artinya?",["mesin","alat makan","kotak","timbangan"],0,"kikai"],
+["安全第一 artinya?",["keselamatan utama","cepat utama","rasa utama","harga utama"],0,"anzen daiichi"],
+["仕事の前に？",["cuci tangan & cek kesehatan","langsung masak","makan dulu","tidur"],0,"cuci tangan"],
+["体調が悪い時？",["lapor atasan","tetap diam","pulang tanpa bilang","minum kopi"],0,"lapor"],
+["異物を見つけたら？",["hentikan & lapor","diamkan","buang diam-diam","lanjut kerja"],0,"lapor segera"],
+["期限が切れた食品は？",["jangan pakai, lapor","tetap pakai","cuci lalu pakai","bekukan"],0,"jangan dipakai"],
+["HACCPは 何のため？",["keamanan pangan","penjualan","iklan","pengiriman"],0,"HACCP"],
+["中心温度を測るのはなぜ？",["cek matang & aman","cek rasa","cek warna","cek berat"],0,"suhu tengah"]
+]);
+tambah("SSW Pertanian",[
+["農業 artinya?",["pertanian","peternakan","perikanan","kehutanan"],0,"nougyou"],
+["野菜 artinya?",["sayur","buah","beras","bunga"],0,"yasai"],
+["果物 artinya?",["buah","sayur","daun","akar"],0,"kudamono"],
+["種 artinya?",["benih","tanah","air","pupuk"],0,"tane"],
+["苗 artinya?",["bibit / semai","pohon besar","buah","daun"],0,"nae"],
+["肥料 artinya?",["pupuk","racun","air","tanah"],0,"hiryou"],
+["農薬 artinya?",["pestisida","pupuk","vitamin","air"],0,"nouyaku"],
+["収穫 artinya?",["panen","tanam","siram","potong rumput"],0,"shuukaku"],
+["畑 artinya?",["ladang / kebun","sawah","hutan","sungai"],0,"hatake"],
+["田んぼ artinya?",["sawah","ladang","kebun buah","rumah kaca"],0,"tanbo"],
+["土 artinya?",["tanah","batu","pasir","air"],0,"tsuchi"],
+["水やり artinya?",["menyiram","memupuk","memanen","menanam"],0,"mizuyari"],
+["草取り artinya?",["cabut rumput liar","potong pohon","siram","panen"],0,"kusatori"],
+["ビニールハウス artinya?",["greenhouse","gudang","kandang","rumah"],0,"greenhouse"],
+["トラクター artinya?",["traktor","truk","mobil","mesin panen"],0,"torakutaa"],
+["出荷 artinya?",["kirim hasil panen","tanam","simpan benih","buang"],0,"shukka"],
+["選別 artinya?",["sortir","cuci","kemas","timbang"],0,"senbetsu"],
+["箱詰め artinya?",["masukkan ke kotak","buka kotak","hitung kotak","buang kotak"],0,"hakozume"],
+["天候 artinya?",["cuaca","musim","tanah","air"],0,"tenkou"],
+["害虫 artinya?",["hama serangga","burung","tikus","ulat saja"],0,"gaichuu"],
+["葉 artinya?",["daun","buah","bunga","akar"],0,"ha"],
+["実 artinya?",["buah / hasil","daun","akar","batang"],0,"mi"],
+["種をまく artinya?",["menabur benih","panen","siram","cabut rumput"],0,"tane wo maku"],
+["農薬を使う時大切なのは？",["pakai pelindung & ikut aturan","tanpa masker","sebanyaknya","saat hujan"],0,"safety"],
+["熱中症 artinya?",["heatstroke","flu","luka","alergi"],0,"necchuushou"],
+["暑い日は？",["minum air & istirahat","kerja terus","tidak minum","jaket tebal"],0,"hidrasi"],
+["収穫した野菜はまず？",["sortir & cek kualitas","langsung buang","jemur seminggu","cuci sabun"],0,"sortir"],
+["機械を使う前に？",["cek keamanan","langsung gas","diamkan","cuci"],0,"cek dulu"],
+["肥料をあげすぎると？",["tanaman rusak","makin bagus terus","tidak apa-apa","buah pasti besar"],0,"kebanyakan rusak"]
+]);
+</script>
+<script>
+tambah("SSW Pengemudi",[
+["運転 artinya?",["mengemudi","berjalan","berhenti","parkir"],0,"unten"],
+["免許 artinya?",["SIM / lisensi","KTP","paspor","tiket"],0,"menkyo"],
+["信号 artinya?",["lampu lalu lintas","klakson","spion","rambu nama"],0,"shingou"],
+["交差点 artinya?",["persimpangan","jembatan","terowongan","parkiran"],0,"kousaten"],
+["歩行者 artinya?",["pejalan kaki","pengemudi","penumpang","polisi"],0,"hokousha"],
+["横断歩道 artinya?",["zebra cross","trotoar","jalan tol","rel"],0,"oudan hodou"],
+["制限速度 artinya?",["batas kecepatan","jarak aman","berat muatan","jam kerja"],0,"seigen sokudo"],
+["シートベルト artinya?",["sabuk pengaman","kursi","setir","rem"],0,"seatbelt"],
+["ブレーキ artinya?",["rem","gas","kopling","klakson"],0,"bureeki"],
+["ハンドル artinya?",["setir","rem","spion","lampu"],0,"handoru"],
+["ミラー artinya?",["spion","lampu","ban","pintu"],0,"miraa"],
+["タイヤ artinya?",["ban","mesin","rem","setir"],0,"taiya"],
+["燃料 artinya?",["bahan bakar","oli","air radiator","listrik"],0,"nenryou"],
+["駐車 artinya?",["parkir","putar balik","menyalip","darurat"],0,"chuusha"],
+["右折 artinya?",["belok kanan","belok kiri","lurus","mundur"],0,"usetsu"],
+["左折 artinya?",["belok kiri","belok kanan","lurus","berhenti"],0,"sasetsu"],
+["直進 artinya?",["lurus","belok","mundur","parkir"],0,"chokushin"],
+["追い越し artinya?",["menyalip","parkir","berhenti","mundur"],0,"oikoshi"],
+["事故 artinya?",["kecelakaan","kemacetan","perbaikan","hujan"],0,"jiko"],
+["渋滞 artinya?",["kemacetan","kecelakaan","jalan kosong","parkir"],0,"juutai"],
+["乗客 artinya?",["penumpang","pengemudi","pejalan kaki","petugas"],0,"joukyaku"],
+["荷物 artinya?",["barang / muatan","penumpang","tiket","peta"],0,"nimotsu"],
+["配送 artinya?",["pengantaran","produksi","perbaikan","parkir"],0,"haisou"],
+["点検 artinya?",["pemeriksaan kendaraan","cuci mobil","isi bensin","ganti ban"],0,"tenken"],
+["飲酒運転 artinya?",["mengemudi mabuk","mengemudi malam","mengemudi jauh","mengemudi pelan"],0,"dilarang keras"],
+["居眠り運転 artinya?",["mengemudi mengantuk","mengemudi cepat","mengemudi mabuk","mengemudi malam"],0,"bahaya"],
+["車間距離 artinya?",["jarak antar kendaraan","kecepatan","lebar jalan","panjang mobil"],0,"shakan kyori"],
+["雨の日は？",["pelan & jarak lebih jauh","ngebut","rem mendadak","lampu mati"],0,"licin"],
+["緊急 artinya?",["darurat","biasa","libur","istirahat"],0,"kinkyuu"],
+["安全運転 artinya?",["mengemudi aman","mengemudi cepat","mengemudi jauh","mengemudi malam"],0,"anzen unten"]
+]);
+tambah("SSW Otomotif",[
+["整備 artinya?",["servis kendaraan","cuci mobil","jual mobil","parkir"],0,"seibi"],
+["エンジン artinya?",["mesin","ban","rem","lampu"],0,"enjin"],
+["オイル artinya?",["oli","bensin","air","udara"],0,"oiru"],
+["ブレーキ artinya?",["rem","gas","setir","kopling"],0,"bureeki"],
+["タイヤ artinya?",["ban","velg","rem","mesin"],0,"taiya"],
+["バッテリー artinya?",["aki","lampu","bensin","oli"],0,"batterii"],
+["工具 artinya?",["perkakas","suku cadang","oli","ban"],0,"kougu"],
+["点検 artinya?",["pemeriksaan","perbaikan besar","pengecatan","pencucian"],0,"tenken"],
+["修理 artinya?",["perbaikan","pemeriksaan saja","penjualan","parkir"],0,"shuuri"],
+["交換 artinya?",["penggantian","pembersihan","pemeriksaan","pengecatan"],0,"koukan"],
+["部品 artinya?",["suku cadang","perkakas","oli","bensin"],0,"buhin"],
+["故障 artinya?",["kerusakan / mogok","perawatan rutin","cuci","parkir"],0,"koshou"],
+["異音 artinya?",["bunyi tidak normal","bau aneh","getaran","asap"],0,"ion"],
+["漏れ artinya?",["kebocoran","ban kempes","lampu mati","rem rusak"],0,"more"],
+["締める artinya?",["mengencangkan","melonggarkan","melepas","memotong"],0,"shimeru"],
+["緩める artinya?",["melonggarkan","mengencangkan","memasang","mengelas"],0,"yurumeru"],
+["ボルト artinya?",["baut","mur","paku","kabel"],0,"boruto"],
+["ナット artinya?",["mur","baut","ring","sekrup kayu"],0,"natto"],
+["ジャッキ artinya?",["dongkrak","kunci pas","obeng","tang"],0,"jakki"],
+["リフト artinya?",["lift mobil","tangga","dongkrak kecil","derek"],0,"rifuto"],
+["排気 artinya?",["gas buang","udara masuk","bensin","oli"],0,"haiki"],
+["冷却水 artinya?",["air radiator","oli mesin","bensin","air wiper"],0,"reikyakusui"],
+["ワイパー artinya?",["wiper","spion","lampu","klakson"],0,"waipaa"],
+["車検 artinya?",["inspeksi berkala","SIM","asuransi","pajak"],0,"shaken"],
+["作業前に？",["cek keamanan & alat","langsung bongkar","tanpa sarung tangan","mesin menyala terus"],0,"safety"],
+["火気厳禁 artinya?",["dilarang api","dilarang parkir","dilarang masuk","dilarang foto"],0,"kaki genkin"],
+["お客様 artinya?",["pelanggan","mekanik","bos","tetangga"],0,"okyakusama"],
+["完了 artinya?",["selesai","mulai","istirahat","gagal"],0,"kanryou"]
+]);
+tambah("SSW Aviation",[
+["空港 artinya?",["bandara","stasiun","pelabuhan","terminal bus"],0,"kuukou"],
+["飛行機 artinya?",["pesawat","kereta","kapal","bus"],0,"hikouki"],
+["乗客 artinya?",["penumpang","pilot","petugas darat","mekanik"],0,"joukyaku"],
+["荷物 artinya?",["bagasi","tiket","paspor","kursi"],0,"nimotsu"],
+["手荷物 artinya?",["bagasi kabin","bagasi tercatat","kargo","pos"],0,"tenimotsu"],
+["搭乗 artinya?",["boarding","turun pesawat","check-in","parkir pesawat"],0,"toujou"],
+["搭乗券 artinya?",["boarding pass","paspor","visa","tiket bus"],0,"toujouken"],
+["出発 artinya?",["keberangkatan","kedatangan","pembatalan","penundaan"],0,"shuppatsu"],
+["到着 artinya?",["kedatangan","keberangkatan","transit","pembatalan"],0,"touchaku"],
+["遅延 artinya?",["delay","pembatalan","tepat waktu","awal"],0,"chien"],
+["欠航 artinya?",["pembatalan penerbangan","delay","transit","boarding"],0,"kekkou"],
+["滑走路 artinya?",["landasan pacu","apron","terminal","menara"],0,"kassouro"],
+["駐機場 artinya?",["apron parkir pesawat","landasan","terminal","hanggar"],0,"chuukijou"],
+["地上作業 artinya?",["ground handling","terbang","check-in","keamanan"],0,"chijou sagyou"],
+["貨物 artinya?",["kargo","penumpang","bagasi kabin","makanan"],0,"kamotsu"],
+["仕分け artinya?",["sortir bagasi","cek tiket","bersih kabin","isi bahan bakar"],0,"shiwake"],
+["清掃 artinya?",["pembersihan","sortir","pengangkutan","pemeriksaan"],0,"seisou"],
+["機内 artinya?",["dalam kabin","bandara","landasan","terminal"],0,"kinai"],
+["安全 artinya?",["keselamatan","kecepatan","kenyamanan","harga"],0,"anzen"],
+["案内 artinya?",["panduan / informasi","tiket","bagasi","jadwal"],0,"annai"],
+["車椅子 artinya?",["kursi roda","tongkat","tandu","kursi tunggu"],0,"kurumaisu"],
+["忘れ物 artinya?",["barang tertinggal","tiket hilang","paspor","bagasi saja"],0,"wasuremono"],
+["危険物 artinya?",["barang berbahaya","makanan","pakaian","buku"],0,"kikenbutsu"],
+["燃料 artinya?",["bahan bakar","air","oli","listrik"],0,"nenryou"],
+["整備 artinya?",["perawatan pesawat","bersih kabin","check-in","boarding"],0,"seibi"],
+["制服 artinya?",["seragam","topi","sepatu","tas"],0,"seifuku"],
+["時間厳守 artinya?",["tepat waktu ketat","bebas waktu","istirahat lama","pulang awal"],0,"jikan genshu"],
+["報告 artinya?",["laporan","istirahat","jadwal","seragam"],0,"houkoku"]
+]);
+tambah("Drill Hari 1 Perkenalan",[
 ["はじめまして。___ レファです。",["わたしは","わたしを","わたしへ","わたしと"],0,"saya Refa"],
-["インドネシア___ きました。",["から","へ","に","で"],0,"dari Indonesia"],
-["学生___。",["です","ます","ました","ません"],0,"saya pelajar"],
-["よろしく ___。",["お願いします","ありがとうか","さようなら","いただきます"],0,"mohon bantuannya"],
-["お名前は ___ ですか。",["何","どこ","いつ","いくら"],0,"nama siapa"],
-["何歳___。",["ですか","ますか","ましたか","ませんか"],0,"umur berapa"],
+["インドネシア___ きました。",["から","へ","に","で"],0,"dari"],
+["学生___。",["です","ます","ました","ません"],0,"pelajar"],
+["よろしく ___。",["お願いします","さようなら","いただきます","ありがとうか"],0,"mohon bantuannya"],
+["お名前は ___ ですか。",["何","どこ","いつ","いくら"],0,"nama"],
+["何歳___。",["ですか","ますか","ましたか","ませんか"],0,"umur"],
 ["仕事は ___ ですか。",["何","どこ","いつ","だれ"],0,"kerja apa"],
 ["趣味は 音楽___。",["です","ます","ました","ません"],0,"hobi musik"],
-["日本語を 勉強して ___。",["います","あります","ください","いいです"],0,"sedang belajar"],
-["A: はじめまして。B: ___。",["はじめまして","ただいま","おやすみ","いただきます"],0,"salam kenal"]
-);
-B["Drill Hari 2 Keluarga"]=B["Drill Hari 2 Keluarga"]||[];
-B["Drill Hari 2 Keluarga"].push(
-["父 artinya?",["ayah","ibu","kakak","adik"],0,"父 = chichi"],
-["母 artinya?",["ibu","ayah","nenek","kakak perempuan"],0,"母 = haha"],
-["兄 artinya?",["kakak laki-laki","adik laki-laki","ayah","paman"],0,"兄 = ani"],
-["姉 artinya?",["kakak perempuan","adik perempuan","ibu","bibi"],0,"姉 = ane"],
-["弟 artinya?",["adik laki-laki","kakak laki-laki","anak","cucu"],0,"弟 = otouto"],
-["妹 artinya?",["adik perempuan","kakak perempuan","anak perempuan saja","ibu"],0,"妹 = imouto"],
+["日本語を 勉強して ___。",["います","あります","ください","いいです"],0,"sedang belajar"]
+]);
+tambah("Drill Hari 2 Keluarga",[
+["父 artinya?",["ayah","ibu","kakak","adik"],0,"chichi"],
+["母 artinya?",["ibu","ayah","nenek","kakak perempuan"],0,"haha"],
+["兄 artinya?",["kakak laki-laki","adik laki-laki","ayah","paman"],0,"ani"],
+["姉 artinya?",["kakak perempuan","adik perempuan","ibu","bibi"],0,"ane"],
+["弟 artinya?",["adik laki-laki","kakak laki-laki","anak","cucu"],0,"otouto"],
+["妹 artinya?",["adik perempuan","kakak perempuan","ibu","anak"],0,"imouto"],
 ["家族は ___ 人です。",["5","5時","5日","5月"],0,"5 orang"],
-["父は 会社員___。",["です","ます","ました","ません"],0,"ayah karyawan"],
 ["母は 料理が ___ です。",["上手","上手に","上手く","上手さ"],0,"pandai masak"],
 ["兄弟が ___ か。",["います","あります","します","なります"],0,"punya saudara?"]
-);
-B["Drill Hari 3 Rumah"]=B["Drill Hari 3 Rumah"]||[];
-B["Drill Hari 3 Rumah"].push(
-["部屋 artinya?",["kamar / ruangan","dapur","kamar mandi","taman"],0,"部屋"],
-["台所 artinya?",["dapur","kamar tidur","ruang tamu","toilet"],0,"台所"],
-["トイレ artinya?",["toilet","dapur","kamar","pintu"],0,"トイレ"],
+]);
+tambah("Drill Hari 3 Rumah",[
+["部屋 artinya?",["kamar","dapur","kamar mandi","taman"],0,"heya"],
+["台所 artinya?",["dapur","kamar tidur","ruang tamu","toilet"],0,"daidokoro"],
 ["机の 上___ 本が あります。",["に","へ","を","と"],0,"di atas meja"],
-["ベッドの 下___ 猫が います。",["に","へ","を","で"],0,"di bawah tempat tidur"],
-["窓を ___ ください。",["開けて","開けないで","開けても","開けると"],0,"bukalah jendela"],
+["ベッドの 下___ 猫が います。",["に","へ","を","で"],0,"di bawah bed"],
+["窓を ___ ください。",["開けて","開けないで","開けても","開けると"],0,"bukalah"],
 ["電気を ___ ください。",["消して","消さないで","消しても","消すと"],0,"matikan lampu"],
-["家は 駅から ___ です。",["近い","近く","近さ","近い。"],0,"dekat stasiun"],
-["この 部屋は ___ です。",["広い","広く","広さ","広いに"],0,"kamar luas"],
-["鍵 artinya?",["kunci","pintu","jendela","tangga"],0,"鍵 = kagi"]
-);
-B["Drill Hari 4 Rutinitas"]=B["Drill Hari 4 Rutinitas"]||[];
-B["Drill Hari 4 Rutinitas"].push(
+["家は 駅から ___ です。",["近い","近く","近さ","近い。"],0,"dekat"],
+["鍵 artinya?",["kunci","pintu","jendela","tangga"],0,"kagi"]
+]);
+tambah("Drill Hari 4 Rutinitas",[
 ["毎朝 6時___ 起きます。",["に","へ","を","で"],0,"jam 6"],
 ["朝ごはんを ___。",["食べます","飲みます","読みます","聞きます"],0,"sarapan"],
 ["7時に 家を ___。",["出ます","帰ります","寝ます","休みます"],0,"keluar rumah"],
-["バスで 学校へ ___。",["行きます","来ますか","帰りました","出て"],0,"pergi ke sekolah"],
 ["昼休みは 12時___ 1時までです。",["から","まで","に","へ"],0,"dari jam 12"],
-["夜 10時に ___。",["寝ます","起きます","働きます","食べますか"],0,"tidur jam 10"],
+["夜 10時に ___。",["寝ます","起きます","働きます","食べます"],0,"tidur"],
 ["今 何時___。",["ですか","ますか","ましたか","ませんか"],0,"jam berapa"],
-["3時半 artinya?",["jam 3.30","jam 3.15","jam 4.30","jam 3"],0,"半 = setengah"],
-["毎日 日本語を ___。",["勉強します","勉強しましたか","勉強して","勉強しないで"],0,"belajar tiap hari"],
-["日曜日は ___。",["休みます","休みましたか","休んで","休まないで"],0,"libur Minggu"]
-);
-B["Drill Hari 5 Hobi"]=B["Drill Hari 5 Hobi"]||[];
-B["Drill Hari 5 Hobi"].push(
-["趣味は ___ ですか。",["何","どこ","いつ","だれ"],0,"hobinya apa"],
-["音楽を 聞く___ 好きです。",["ことが","ことを","ことへ","ことに"],0,"suka dengar musik"],
+["3時半 artinya?",["jam 3.30","jam 3.15","jam 4.30","jam 3"],0,"han = setengah"],
+["日曜日は ___。",["休みます","休みましたか","休んで","休まないで"],0,"libur"]
+]);
+tambah("Drill Hari 5 Hobi",[
+["趣味は ___ ですか。",["何","どこ","いつ","だれ"],0,"hobi apa"],
+["音楽を 聞く___ 好きです。",["ことが","ことを","ことへ","ことに"],0,"suka musik"],
 ["映画が ___ です。",["好き","好きに","好きく","好きさ"],0,"suka film"],
-["サッカーが ___ です。",["上手","上手に","上手く","上手さ"],0,"pandai sepak bola"],
-["泳ぐことが ___。",["できます","しますか","して","しないで"],0,"bisa berenang"],
-["本を 読む___ 好きです。",["ことが","ことを","ことへ","ことに"],0,"suka membaca"],
-["週末 友だちと ___。",["遊びます","遊びましたか","遊んで","遊ばないで"],0,"main dengan teman"],
-["写真を ___ のが 好きです。",["撮る","撮りますか","撮って","撮らないで"],0,"suka foto"],
-["料理を ___ ことが できます。",["作る","作りますか","作って","作らないで"],0,"bisa masak"],
-["A: 趣味は？ B: ___ です。",["旅行","旅行に","旅行へ","旅行で"],0,"hobi traveling"]
-);
-B["Drill Hari 6 Cuaca"]=B["Drill Hari 6 Cuaca"]||[];
-B["Drill Hari 6 Cuaca"].push(
+["サッカーが ___ です。",["上手","上手に","上手く","上手さ"],0,"pandai"],
+["泳ぐことが ___。",["できます","しますか","して","しないで"],0,"bisa renang"],
+["週末 友だちと ___。",["遊びます","遊びましたか","遊んで","遊ばないで"],0,"main"],
+["写真を ___ のが 好きです。",["撮る","撮りますか","撮って","撮らないで"],0,"suka foto"]
+]);
+tambah("Drill Hari 6 Cuaca",[
 ["今日は ___ です。",["晴れ","晴れますか","晴れて","晴れないで"],0,"cerah"],
 ["雨が ___。",["降っています","降ってください","降らないで","降りますか"],0,"sedang hujan"],
-["今日は 昨日より ___ です。",["暑い","暑く","暑さ","暑いに"],0,"lebih panas"],
-["冬は ___ です。",["寒い","寒く","寒さ","寒いに"],0,"musim dingin dingin"],
-["春 artinya?",["musim semi","musim panas","musim gugur","musim dingin"],0,"春 = haru"],
-["夏 artinya?",["musim panas","musim semi","musim dingin","musim gugur"],0,"夏 = natsu"],
-["秋 artinya?",["musim gugur","musim panas","musim semi","musim dingin"],0,"秋 = aki"],
-["冬 artinya?",["musim dingin","musim gugur","musim panas","musim semi"],0,"冬 = fuyu"],
-["明日 雨が 降る___ です。",["そう","よう","みたいに","らしいく"],0,"katanya hujan"],
-["傘 artinya?",["payung","topi","jaket","sepatu"],0,"傘 = kasa"]
-);
-B["Drill Hari 7 Review"]=B["Drill Hari 7 Review"]||[];
-B["Drill Hari 7 Review"].push(
+["春 artinya?",["musim semi","musim panas","musim gugur","musim dingin"],0,"haru"],
+["夏 artinya?",["musim panas","musim semi","musim dingin","musim gugur"],0,"natsu"],
+["秋 artinya?",["musim gugur","musim panas","musim semi","musim dingin"],0,"aki"],
+["冬 artinya?",["musim dingin","musim gugur","musim panas","musim semi"],0,"fuyu"],
+["傘 artinya?",["payung","topi","jaket","sepatu"],0,"kasa"]
+]);
+tambah("Drill Hari 7 Review",[
 ["わたしは レファ___。",["です","ます","ました","ません"],0,"saya Refa"],
 ["インドネシア___ きました。",["から","へ","に","で"],0,"dari"],
-["父は 会社員___。",["です","ます","ました","ません"],0,"ayah karyawan"],
 ["部屋に テレビが ___。",["あります","います","します","なります"],0,"ada TV"],
 ["毎朝 6時に ___。",["起きます","寝ます","帰ります","休みます"],0,"bangun"],
 ["音楽を 聞く___ 好きです。",["ことが","ことを","ことへ","ことに"],0,"suka musik"],
 ["今日は ___ です。",["晴れ","晴れて","晴れないで","晴れますか"],0,"cerah"],
-["窓を ___ ください。",["開けて","開けないで","開けても","開けると"],0,"bukalah"],
 ["日本語が 少し ___。",["話せます","話して","話した","話さないで"],0,"bisa bicara"],
-["よろしく ___。",["お願いします","さようなら","ただいま","いただきます"],0,"mohon bantuannya"]
-);
+["よろしく ___。",["お願いします","さようなら","ただいま","いただきます"],0,"yoroshiku"]
+]);
 </script>
 <script>
-B["Mensetsu 1 Etika"]=B["Mensetsu 1 Etika"]||[];
-B["Mensetsu 1 Etika"].push(
-["Masuk ruang wawancara, pertama bilang?",["失礼します","ただいま","いただきます","おやすみ"],0,"shitsurei shimasu = permisi"],
-["Sebelum duduk harus?",["どうぞと言われてから座る","langsung duduk","duduk sambil main HP","berdiri terus"],0,"tunggu dipersilakan"],
-["Posisi duduk yang benar?",["punggung tegak, tangan di paha","kaki disilangkan","bersandar santai","tangan di kantong"],0,"sikap formal"],
-["Di akhir wawancara bilang?",["ありがとうございました","さようなら saja","またね","じゃあね"],0,"terima kasih formal"],
-["Keluar ruangan bilang?",["失礼しました","ただいま","いただきます","おかえり"],0,"permisi pamit"],
-["Pakaian wawancara?",["kemeja rapi, celana panjang","kaos dan jeans sobek","sandal","hoodie"],0,"formal rapi"],
-["Datang berapa menit sebelum?",["10-15 menit","tepat saat mulai","telat 5 menit","1 jam sesudah"],0,"datang awal"],
-["HP saat wawancara?",["dimatikan / silent","diangkat kalau bunyi","main sebentar","taruh di meja bunyi"],0,"silent"],
-["Kontak mata?",["lihat pewawancara","lihat lantai terus","lihat jendela","pejamkan mata"],0,"eye contact"],
-["Kalau tidak dengar pertanyaan?",["もう一度お願いします","diam saja","jawab asal","笑う saja"],0,"minta diulang sopan"]
-);
-B["Mensetsu 2 Jikoshoukai"]=B["Mensetsu 2 Jikoshoukai"]||[];
-B["Mensetsu 2 Jikoshoukai"].push(
-["Pembuka jikoshoukai?",["はじめまして","ただいま","いただきます","おやすみ"],0,"hajimemashite"],
-["Sebut nama: ___ レファです。",["わたしは","わたしを","わたしへ","わたしと"],0,"watashi wa Refa desu"],
-["Asal: インドネシア___ きました。",["から","へ","に","で"],0,"dari Indonesia"],
-["Umur: 20___ です。",["歳","時","日","月"],0,"20 sai"],
-["Hobi: 趣味は 音楽___。",["です","ます","ました","ません"],0,"shumi wa ongaku desu"],
-["Kelebihan: 真面目な___ です。",["ところ","ことへ","ことに","ことを"],0,"majime na tokoro"],
-["Penutup jikoshoukai?",["よろしくお願いします","さようなら","またね","じゃあ"],0,"yoroshiku onegaishimasu"],
-["Urutan jikoshoukai yang bagus?",["nama, asal, umur, hobi, kelebihan, penutup","hobi dulu baru nama","langsung gaji","diam"],0,"struktur rapi"],
-["Bahasa Jepang: 日本語を 勉強して ___。",["います","あります","ください","いいです"],0,"sedang belajar"],
-["Target: 日本で ___ 働きたいです。",["長く","長くに","長さ","長いに"],0,"ingin kerja lama"]
-);
-B["Mensetsu 3 Umum 1-15"]=B["Mensetsu 3 Umum 1-15"]||[];
-B["Mensetsu 3 Umum 1-15"].push(
-["なぜ日本で働きたいですか artinya?",["kenapa ingin kerja di Jepang","kapan ke Jepang","di mana rumahmu","gaji berapa"],0,"alasan ke Jepang"],
-["Jawaban aman alasan ke Jepang?",["ingin belajar budaya kerja dan menabung untuk keluarga","cuma ikut teman,"tidak tahu","gaji saja"],0,"positif dan jelas"],
-["あなたの長所は何ですか artinya?",["kelebihanmu apa","kekuranganmu apa","hobimu apa","umurmu berapa"],0,"chousho = kelebihan"],
-["短所 artinya?",["kekurangan","kelebihan","hobi","pengalaman"],0,"tansho"],
-["Jawab kekurangan yang aman?",["kadang terlalu teliti, sekarang belajar lebih cepat","saya malas","saya sering telat","tidak punya kekurangan"],0,"kekurangan + perbaikan"],
-["日本語はどのくらいできますか artinya?",["bahasa Jepangmu sejauh apa","kapan belajar","di mana belajar","siapa gurumu"],0,"level bahasa"],
-["残業できますか artinya?",["bisa lembur?","bisa libur?","bisa pulang?","bisa makan?"],0,"zangyou = lembur"],
-["Jawab bisa lembur?",["はい、できます","いいえ、帰ります","わかりません saja","またね"],0,"hai dekimasu"],
-["夜勤できますか artinya?",["bisa shift malam?","bisa shift pagi saja","bisa libur malam","bisa tidur"],0,"yakin = shift malam"],
-["家族は賛成していますか artinya?",["keluarga setuju?","keluarga di mana","keluarga berapa orang","keluarga kerja apa"],0,"sansei = setuju"],
-["いつから働けますか artinya?",["kapan bisa mulai kerja","kapan pulang","kapan libur","kapan gaji"],0,"mulai kerja"],
-["何年働きたいですか artinya?",["ingin kerja berapa tahun","umur berapa","kerja di mana","gaji berapa"],0,"durasi"],
-["Jawab durasi aman?",["できるだけ長く働きたいです","1 bulan saja","tidak tahu","sebentar saja"],0,"selama mungkin"],
-["健康ですか artinya?",["sehat?","sakit?","lelah?","lapar?"],0,"kenkou"],
-["アレルギーはありますか artinya?",["punya alergi?","punya penyakit saja","suka makanan apa","bisa masak?"],0,"alergi"]
-);
-B["Mensetsu 4 Umum 16-30"]=B["Mensetsu 4 Umum 16-30"]||[];
-B["Mensetsu 4 Umum 16-30"].push(
-["なぜこの仕事を選びましたか artinya?",["kenapa pilih pekerjaan ini","kenapa telat","kenapa pulang","kenapa diam"],0,"alasan pilih bidang"],
-["経験はありますか artinya?",["punya pengalaman?","punya uang?","punya teman?","punya rumah?"],0,"keiken"],
-["大変な仕事でも大丈夫ですか artinya?",["kerja berat tidak apa-apa?","kerja ringan saja?","libur banyak?","gaji besar?"],0,"siap kerja berat"],
-["Jawab siap kerja berat?",["はい、大丈夫です。頑張ります","いいえ、無理です","わかりません","またね"],0,"hai daijoubu desu"],
-["チームで働けますか artinya?",["bisa kerja tim?","bisa kerja sendiri saja","bisa jadi bos","bisa libur"],0,"kerja tim"],
-["規則を守れますか artinya?",["bisa patuhi aturan?","bisa langgar aturan","bisa buat aturan","bisa pulang cepat"],0,"kisoku = aturan"],
-["時間を守れますか artinya?",["bisa tepat waktu?","bisa telat","bisa lembur saja","bisa tidur"],0,"tepat waktu"],
-["日本で何をしたいですか artinya?",["ingin apa di Jepang","ingin pulang kapan","ingin makan apa saja","ingin tidur di mana"],0,"target di Jepang"],
-["将来の夢は何ですか artinya?",["mimpi masa depan apa","hobi apa","umur berapa","asal mana"],0,"shourai no yume"],
-["お金を何に使いますか artinya?",["uangnya untuk apa","uang berapa","gaji kapan","tabungan di mana"],0,"tujuan uang"],
-["Jawab tujuan uang aman?",["家族のために貯金します","遊びます saja","tidak tahu","habis semua"],0,"menabung untuk keluarga"],
-["寒いところでも大丈夫ですか artinya?",["tempat dingin tidak apa-apa?","tempat panas saja","salju suka? saja","rumah di mana"],0,"siap dingin"],
-["田舎でも大丈夫ですか artinya?",["di desa tidak apa-apa?","di kota saja","di gunung saja","di laut saja"],0,"inaka = desa"],
-["質問はありますか artinya?",["ada pertanyaan?","ada uang?","ada waktu? saja","ada teman?"],0,"shitsumon"],
-["Terakhir bilang?",["ありがとうございました","じゃあね","またね","バイバイ"],0,"penutup formal"]
-                                   <script>
-B["Mensetsu Kaigo"]=B["Mensetsu Kaigo"]||[];
-B["Mensetsu Kaigo"].push(
-["なぜ介護を選びましたか artinya?",["kenapa pilih kaigo","kenapa telat","kenapa pulang","kenapa diam"],0,"alasan kaigo"],
-["Jawaban aman kaigo?",["お年寄りの役に立ちたいです","gaji saja","ikut teman","tidak tahu"],0,"ingin membantu lansia"],
-["お年寄り artinya?",["lansia","anak","bayi","dokter"],0,"otoshiyori"],
-["夜勤できますか artinya?",["bisa shift malam","bisa libur","bisa pulang","bisa tidur"],0,"yakin"],
-["体力に自信がありますか artinya?",["percaya diri soal stamina?","kuat makan?","bisa lari saja","sehat saja"],0,"tairyoku"],
-["優しくできますか artinya?",["bisa bersikap lembut?","bisa marah","bisa cepat saja","bisa diam"],0,"yasashiku"],
-["認知症 artinya?",["demensia","flu","patah tulang","demam"],0,"ninchishou"],
-["食事の介助 artinya?",["bantu makan","bantu tidur saja","bantu jalan saja","bantu mandi saja"],0,"shokuji no kaijo"]
-);
-B["Mensetsu Restoran"]=B["Mensetsu Restoran"]||[];
-B["Mensetsu Restoran"].push(
-["なぜ外食を選びましたか artinya?",["kenapa pilih restoran","kenapa makan","kenapa lapar","kenapa pulang"],0,"gaishoku"],
-["接客 artinya?",["melayani pelanggan","memasak saja","cuci piring saja","kasir saja"],0,"sekkyaku"],
-["笑顔で働けますか artinya?",["bisa kerja sambil senyum?","bisa marah","bisa diam","bisa tidur"],0,"egao"],
-["忙しいときでも大丈夫ですか artinya?",["saat sibuk tidak apa-apa?","saat sepi saja","libur saja","pulang saja"],0,"sibuk"],
-["注文 artinya?",["pesanan","menu saja","harga saja","meja"],0,"chuumon"],
-["いらっしゃいませ artinya?",["selamat datang di toko","selamat pulang","terima kasih saja","permisi saja"],0,"sambutan toko"],
-["衛生 artinya?",["kebersihan / higienis","kecepatan","keramahan saja","harga"],0,"eisei"],
-["土日働けますか artinya?",["bisa kerja Sabtu Minggu?","bisa libur weekend","bisa pulang","bisa tidur"],0,"weekend"]
-);
-B["Mensetsu Pertanian"]=B["Mensetsu Pertanian"]||[];
-B["Mensetsu Pertanian"].push(
-["なぜ農業を選びましたか artinya?",["kenapa pilih pertanian","kenapa makan sayur","kenapa di desa saja","kenapa pulang"],0,"nougyou"],
-["外で働けますか artinya?",["bisa kerja di luar?","bisa di kantor","bisa di rumah","bisa tidur"],0,"kerja outdoor"],
-["暑いところでも大丈夫ですか artinya?",["tempat panas tidak apa-apa?","dingin saja","sejuk saja","hujan saja"],0,"siap panas"],
-["野菜 artinya?",["sayur","buah saja","nasi","daging"],0,"yasai"],
-["収穫 artinya?",["panen","tanam saja","siram saja","jual saja"],0,"shuukaku"],
-["朝早く起きられますか artinya?",["bisa bangun pagi?","bisa tidur siang","bisa telat","bisa begadang"],0,"bangun pagi"],
-["虫は大丈夫ですか artinya?",["serangga tidak apa-apa?","takut serangga saja","suka serangga saja","makan serangga"],0,"mushi"],
-["体力がありますか artinya?",["punya stamina?","punya uang","punya teman","punya rumah"],0,"tairyoku"]
-);
-B["Mensetsu Manufaktur"]=B["Mensetsu Manufaktur"]||[];
-B["Mensetsu Manufaktur"].push(
-["なぜ製造を選びましたか artinya?",["kenapa pilih manufaktur","kenapa buat barang saja","kenapa di pabrik saja","kenapa pulang"],0,"seizou"],
-["工場 artinya?",["pabrik","kantor saja","toko","sekolah"],0,"koujou"],
-["同じ作業でも大丈夫ですか artinya?",["pekerjaan sama berulang tidak apa-apa?","bosan saja","ganti terus","pulang saja"],0,"kerja repetitif"],
-["細かい作業ができますか artinya?",["bisa kerja detail?","bisa kerja kasar saja","bisa cepat saja","bisa diam"],0,"komakai sagyou"],
-["安全 artinya?",["keselamatan","kecepatan","kebersihan saja","harga"],0,"anzen"],
-["立ち仕事 artinya?",["kerja berdiri","kerja duduk","kerja tidur","kerja jalan saja"],0,"tachishigoto"],
-["交代制 artinya?",["sistem shift","libur tetap","gaji tetap saja","kontrak saja"],0,"koutaisei"],
-["検査 artinya?",["inspeksi / cek kualitas","packing saja","angkut saja","bersih saja"],0,"kensa"]
-);
-B["Mensetsu Konstruksi"]=B["Mensetsu Konstruksi"]||[];
-B["Mensetsu Konstruksi"].push(
-["なぜ建設を選びましたか artinya?",["kenapa pilih konstruksi","kenapa bangun rumah saja","kenapa di luar saja","kenapa pulang"],0,"kensetsu"],
-["高いところは大丈夫ですか artinya?",["tempat tinggi tidak apa-apa?","takut tinggi saja","rendah saja","dalam saja"],0,"takai tokoro"],
-["ヘルメット artinya?",["helm","sarung tangan","sepatu","masker"],0,"herumetto"],
-["安全第一 artinya?",["keselamatan nomor satu","cepat nomor satu","murah nomor satu","gaji nomor satu"],0,"anzen daiichi"],
-["重いものを持てますか artinya?",["bisa angkat barang berat?","bisa angkat ringan saja","bisa dorong saja","bisa diam"],0,"omoi mono"],
-["外で働けますか artinya?",["bisa kerja di luar?","kantor saja","rumah saja","tidur saja"],0,"outdoor"],
-["現場 artinya?",["lokasi proyek","kantor saja","rumah saja","toko"],0,"
-);
-B["Mensetsu Hotel"]=B["Mensetsu Hotel"]||[];
-B["Mensetsu Hotel"].push(
-["なぜ宿泊を選びましたか artinya?",["kenapa pilih hotel","kenapa tidur saja","kenapa liburan saja","kenapa pulang"],0,"shukuhaku"],
-["お客様 artinya?",["tamu / pelanggan","karyawan saja","bos saja","teman"],0,"okyakusama"],
-["笑顔 artinya?",["senyum","marah","sedih","diam"],0,"egao"],
-["ベッドメイク artinya?",["merapikan tempat tidur","membuat kasur saja","tidur saja","cuci saja"],0,"bed make"],
-["清掃 artinya?",["pembersihan","pelayanan saja","masak saja","antar saja"],0,"seisou"],
-["英語はできますか artinya?",["bisa bahasa Inggris?","bisa bahasa Jepang saja","bisa masak","bisa nyanyi"],0,"eigo"],
-["土日働けますか artinya?",["bisa kerja weekend?","libur weekend saja","pulang saja","tidur saja"],0,"weekend"],
-["丁寧 artinya?",["sopan / teliti","cepat saja","kasar","diam saja"],0,"teinei"]
-);
-B["Mensetsu Perikanan"]=B["Mensetsu Perikanan"]||[];
-B["Mensetsu Perikanan"].push(
-["なぜ漁業を選びましたか artinya?",["kenapa pilih perikanan","kenapa makan ikan saja","kenapa di laut saja","kenapa pulang"],0,"gyogyou"],
-["船 artinya?",["kapal","mobil","pesawat","kereta"],0,"fune"],
-["船に酔いますか artinya?",["mabuk laut?","suka kapal saja","bisa renang saja","takut air saja"],0,"fune ni yoimasu"],
-["魚 artinya?",["ikan","daging","sayur","nasi"],0,"sakana"],
-["朝早く働けますか artinya?",["bisa kerja pagi-pagi?","siang saja","malam saja","telat saja"],0,"pagi"],
-["寒いところでも大丈夫ですか artinya?",["tempat dingin tidak apa-apa?","panas saja","sejuk saja","dalam saja"],0,"dingin"],
-["泳げますか artinya?",["bisa berenang?","bisa lari","bisa masak","bisa nyanyi"],0,"oyogemasu"],
-["加工 artinya?",["pengolahan","tangkap saja","jual saja","makan saja"],0,"kakou"]
-);
-</script>
-<script>
-B["Mensetsu Peternakan"]=B["Mensetsu Peternakan"]||[];
-B["Mensetsu Peternakan"].push(
-["なぜ畜産を選びましたか artinya?",["kenapa pilih peternakan","kenapa suka hewan saja","kenapa di desa saja","kenapa pulang"],0,"chikusan"],
-["牛 artinya?",["sapi","babi","ayam","kuda"],0,"ushi"],
-["豚 artinya?",["babi","sapi","kambing","ayam"],0,"buta"],
-["鶏 artinya?",["ayam","bebek","sapi","babi"],0,"niwatori"],
-["動物は好きですか artinya?",["suka hewan?","takut hewan saja","makan hewan saja","pelihara saja"],0,"doubutsu"],
-["匂いは大丈夫ですか artinya?",["bau tidak apa-apa?","wangi saja","tidak bau saja","pulang saja"],0,"nioi"],
-["朝早く働けますか artinya?",["bisa kerja pagi?","siang saja","telat saja","tidur saja"],0,"pagi"],
-["餌 artinya?",["pakan ternak","air saja","kandang saja","susu saja"],0,"esa"]
-);
-B["Mensetsu Pengolahan Makanan"]=B["Mensetsu Pengolahan Makanan"]||[];
-B["Mensetsu Pengolahan Makanan"].push(
-["なぜ食品製造を選びましたか artinya?",["kenapa pilih pengolahan makanan","kenapa suka makan saja","kenapa masak saja","kenapa pulang"],0,"shokuhin seizou"],
-["衛生 artinya?",["kebersihan higienis","kecepatan","harga","rasa saja"],0,"eisei"],
-["手洗い artinya?",["cuci tangan","cuci kaki","cuci baju","cuci piring saja"],0,"tearai"],
-["同じ作業でも大丈夫ですか artinya?",["kerja berulang tidak apa-apa?","bosan saja","ganti terus","pulang saja"],0,"repetitif"],
-["立ち仕事 artinya?",["kerja berdiri","kerja duduk","kerja tidur","kerja jalan saja"],0,"tachishigoto"],
-["冷蔵庫 artinya?",["kulkas / ruang dingin","oven saja","meja saja","timbangan saja"],0,"reizouko"],
-["寒いところで働けますか artinya?",["bisa kerja di tempat dingin?","panas saja","sejuk saja","luar saja"],0,"dingin"],
-["検査 artinya?",["inspeksi kualitas","packing saja","angkut saja","jual saja"],0,"kensa"]
-);
-B["Mensetsu Pembersihan Gedung"]=B["Mensetsu Pembersihan Gedung"]||[];
-B["Mensetsu Pembersihan Gedung"].push(
-["なぜビルクリーニングを選びましたか artinya?",["kenapa pilih cleaning gedung","kenapa bersih saja","kenapa di gedung saja","kenapa pulang"],0,"biru kuriiningu"],
-["掃除 artinya?",["bersih-bersih","masak saja","angkut saja","jaga saja"],0,"souji"],
-["丁寧にできますか artinya?",["bisa dengan teliti sopan?","cepat kasar saja","asal saja","diam saja"],0,"teinei"],
-["トイレ掃除は大丈夫ですか artinya?",["bersihkan toilet tidak apa-apa?","tidak mau saja","kamar saja","pulang saja"],0,"toire souji"],
-["朝早く働けますか artinya?",["bisa kerja pagi?","siang saja","telat saja","tidur saja"],0,"pagi"],
-["一人で働けますか artinya?",["bisa kerja sendiri?","tim saja","bos saja","libur saja"],0,"hitori"],
-["ゴミ artinya?",["sampah","debu saja","air saja","kaca saja"],0,"gomi"],
-["床 artinya?",["lantai","dinding","atap","jendela"],0,"yuka"]
-);
-B["Mensetsu Perawatan Mobil"]=B["Mensetsu Perawatan Mobil"]||[];
-B["Mensetsu Perawatan Mobil"].push(
-["なぜ自動車整備を選びましたか artinya?",["kenapa pilih perawatan mobil","kenapa suka mobil saja","kenapa nyetir saja","kenapa pulang"],0,"jidousha seibi"],
-["車 artinya?",["mobil","motor saja","sepeda","bus saja"],0,"kuruma"],
-["修理 artinya?",["perbaikan","cuci saja","jual saja","sewa saja"],0,"shuuri"],
-["工具 artinya?",["perkakas / tools","mesin saja","ban saja","oli saja"],0,"kougu"],
-["免許 artinya?",["SIM / lisensi","paspor saja","ijazah saja","kartu saja"],0,"menkyo"],
-["手が汚れても大丈夫ですか artinya?",["tangan kotor tidak apa-apa?","bersih saja","tidak mau saja","pulang saja"],0,"kotor"],
-["細かい作業ができますか artinya?",["bisa kerja detail?","kasar saja","cepat saja","diam saja"],0,"detail"],
-["安全 artinya?",["keselamatan","kecepatan","murah","cepat saja"],0,"anzen"]
-);
-B["Mensetsu Penerbangan"]=B["Mensetsu Penerbangan"]||[];
-B["Mensetsu Penerbangan"].push(
-["なぜ航空を選びましたか artinya?",["kenapa pilih penerbangan","kenapa suka pesawat saja","kenapa terbang saja","kenapa pulang"],0,"koukuu"],
-["空港 artinya?",["bandara","stasiun saja","pelabuhan saja","terminal bus"],0,"kuukou"],
-["飛行機 artinya?",["pesawat","kapal saja","kereta saja","mobil saja"],0,"hikouki"],
-["荷物 artinya?",["bagasi / barang","tiket saja","kursi saja","makanan saja"],0,"nimotsu"],
-["夜勤できますか artinya?",["bisa shift malam?","libur saja","pulang saja","tidur saja"],0,"yakin"],
-["重い荷物を持てますか artinya?",["bisa angkat bagasi berat?","ringan saja","dorong saja","diam saja"],0,"omoi nimotsu"],
-["時間を守れますか artinya?",["bisa tepat waktu?","telat saja","santai saja","pulang saja"],0,"tepat waktu"],
-["安全 artinya?",["keselamatan","kecepatan","murah","nyaman saja"],0,"anzen"]
-);
-B["Mensetsu Transportasi"]=
-  </script>
-<script>
-let d=document.createElement("div");
-d.innerHTML='<button id="bb" style="position:fixed;bottom:20px;right:20px;z-index:9999;background:#e63946;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-weight:bold">📚 Bank Soal Baru</button><div id="bp" style="display:none;position:fixed;inset:0;background:#fff;z-index:10000;overflow:auto;padding:20px;font-family:sans-serif"></div>';
-document.body.appendChild(d);
-let bp=document.getElementById("bp"),cur=[],ci=0,sc=0;
-function menu(){bp.innerHTML="<h2>📚 Bank Soal Baru</h2>"+Object.keys(B).map(k=>'<button onclick="mulai(\''+k.replace(/'/g,"")+'\')" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff8f0;font-size:16px">'+k+" ("+B[k].length+' soal)</button>').join("")+'<button onclick="bp.style.display=\'none\'" style="margin-top:16px;padding:12px 20px">Tutup</button>'}
-function mulai(k){cur=B[k];ci=0;sc=0;soal()}
-function soal(){if(ci>=cur.length){bp.innerHTML="<h2>Selesai! 🎉</h2><p>Skor: "+sc+"/"+cur.length+'</p><button onclick="menu()" style="padding:12px 20px">Kembali</button>';return}let q=cur[ci];bp.innerHTML="<p>Soal "+(ci+1)+"/"+cur.length+"</p><h3>"+q[0]+"</h3>"+q[1].map((o,i)=>'<button onclick="jawab('+i+')" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:16px">'+o+"</button>").join("")+'<div id="fb"></div>'}
-function jawab(i){let q=cur[ci],ok=i===q[2];if(ok)sc++;document.getElementById("fb").innerHTML="<p>"+(ok?"✅ Benar!":"❌ Salah, jawaban: "+q[1][q[2]])+"<br>"+(q[3]||"")+'</p><button onclick="ci++;soal()" style="padding:12px 20px;background:#e63946;color:#fff;border:0;border-radius:10px">Lanjut</button>'}
-document.getElementById("bb").onclick=function(){bp.style.display="block";menu()};
-</script>
-<script>
-B["Mensetsu 1 Etika"]=B["Mensetsu 1 Etika"]||[];
-B["Mensetsu 1 Etika"].push(
+tambah("Mensetsu 1 Etika",[
 ["Masuk ruang wawancara bilang?",["失礼します","ただいま","いただきます","おやすみ"],0,"permisi"],
 ["Sebelum duduk?",["dipersilakan dulu","langsung duduk","main HP","berdiri terus"],0,"tunggu どうぞ"],
 ["Posisi duduk?",["tegak, tangan di paha","kaki silang","bersandar santai","tangan di kantong"],0,"formal"],
@@ -875,9 +458,8 @@ B["Mensetsu 1 Etika"].push(
 ["HP saat wawancara?",["silent / mati","diangkat","main sebentar","bunyi di meja"],0,"silent"],
 ["Kontak mata?",["lihat pewawancara","lihat lantai","lihat jendela","pejam mata"],0,"eye contact"],
 ["Tidak dengar pertanyaan?",["もう一度お願いします","diam saja","jawab asal","tertawa saja"],0,"minta ulang sopan"]
-);
-B["Mensetsu 2 Jikoshoukai"]=B["Mensetsu 2 Jikoshoukai"]||[];
-B["Mensetsu 2 Jikoshoukai"].push(
+]);
+tambah("Mensetsu 2 Jikoshoukai",[
 ["Pembuka jikoshoukai?",["はじめまして","ただいま","いただきます","おやすみ"],0,"hajimemashite"],
 ["___ レファです。",["わたしは","わたしを","わたしへ","わたしと"],0,"saya Refa"],
 ["インドネシア___ きました。",["から","へ","に","で"],0,"dari Indonesia"],
@@ -888,9 +470,8 @@ B["Mensetsu 2 Jikoshoukai"].push(
 ["Urutan yang bagus?",["nama asal umur hobi kelebihan penutup","hobi dulu","langsung gaji","diam"],0,"struktur rapi"],
 ["日本語を 勉強して ___。",["います","あります","ください","いいです"],0,"sedang belajar"],
 ["日本で ___ 働きたいです。",["長く","長くに","長さ","長いに"],0,"kerja lama"]
-);
-B["Mensetsu 3 Umum 1-15"]=B["Mensetsu 3 Umum 1-15"]||[];
-B["Mensetsu 3 Umum 1-15"].push(
+]);
+tambah("Mensetsu 3 Umum 1-15",[
 ["なぜ日本で働きたいですか artinya?",["kenapa ingin kerja di Jepang","kapan ke Jepang","rumah di mana","gaji berapa"],0,"alasan ke Jepang"],
 ["Jawaban aman alasan?",["belajar budaya kerja dan menabung untuk keluarga","ikut teman saja","tidak tahu","gaji saja"],0,"positif jelas"],
 ["あなたの長所は何ですか artinya?",["kelebihanmu apa","kekuranganmu apa","hobimu apa","umurmu berapa"],0,"chousho"],
@@ -898,164 +479,106 @@ B["Mensetsu 3 Umum 1-15"].push(
 ["Jawab kekurangan aman?",["terlalu teliti, belajar lebih cepat","saya malas","sering telat","tidak punya"],0,"plus perbaikan"],
 ["日本語はどのくらいできますか artinya?",["bahasa Jepang sejauh apa","kapan belajar","di mana belajar","siapa guru"],0,"level bahasa"],
 ["残業できますか artinya?",["bisa lembur?","bisa libur?","bisa pulang?","bisa makan?"],0,"zangyou"],
-["Jawab bisa lembur?",["はい、できます","いいえ、帰ります","わかりません saja","またね"],0,"hai dekimasu"],
+["Jawab bisa lembur?",["はい、できます","いいえ、帰ります","わかりません","またね"],0,"hai dekimasu"],
 ["夜勤できますか artinya?",["bisa shift malam?","shift pagi saja","libur malam","tidur"],0,"yakin"],
-["家族は賛成していますか artinya?",["keluarga setuju?","keluarga di mana","berapa orang","kerja apa"],0,"sansei"],
+["家族は賛成していますか artinya?",["keluarga setuju?","keluarga di mana","keluarga berapa","keluarga kerja apa"],0,"sansei"],
 ["いつから働けますか artinya?",["kapan bisa mulai kerja","kapan pulang","kapan libur","kapan gaji"],0,"mulai kerja"],
-["何年働きたいですか artinya?",["ingin kerja berapa tahun","umur berapa","di mana","gaji berapa"],0,"durasi"],
+["何年働きたいですか artinya?",["ingin kerja berapa tahun","umur berapa","kerja di mana","gaji berapa"],0,"durasi"],
 ["Jawab durasi aman?",["できるだけ長く働きたいです","1 bulan saja","tidak tahu","sebentar saja"],0,"selama mungkin"],
 ["健康ですか artinya?",["sehat?","sakit?","lelah?","lapar?"],0,"kenkou"],
-["アレルギーはありますか artinya?",["punya alergi?","suka makanan apa","bisa masak?","penyakit saja"],0,"alergi"]
-);
-B["Mensetsu 4 Umum 16-30"]=B["Mensetsu 4 Umum 16-30"]||[];
-B["Mensetsu 4 Umum 16-30"].push(
+["アレルギーはありますか artinya?",["punya alergi?","suka makanan apa","bisa masak?","penyakit apa"],0,"alergi"]
+]);
+tambah("Mensetsu 4 Umum 16-30",[
 ["なぜこの仕事を選びましたか artinya?",["kenapa pilih pekerjaan ini","kenapa telat","kenapa pulang","kenapa diam"],0,"alasan bidang"],
 ["経験はありますか artinya?",["punya pengalaman?","punya uang?","punya teman?","punya rumah?"],0,"keiken"],
-["大変な仕事でも大丈夫ですか artinya?",["kerja berat tidak apa-apa?","ringan saja?","libur banyak?","gaji besar?"],0,"siap berat"],
-["Jawab siap berat?",["はい、大丈夫です。頑張ります","いいえ、無理です","わかりません","またね"],0,"hai daijoubu"],
-["チームで働けますか artinya?",["bisa kerja tim?","sendiri saja","jadi bos","libur"],0,"tim"],
+["大変な仕事でも大丈夫ですか artinya?",["kerja berat tidak apa-apa?","kerja ringan saja?","libur banyak?","gaji besar?"],0,"siap berat"],
+["Jawab siap kerja berat?",["はい、大丈夫です。頑張ります","いいえ、無理です","わかりません","またね"],0,"daijoubu"],
+["チームで働けますか artinya?",["bisa kerja tim?","sendiri saja","jadi bos","libur"],0,"kerja tim"],
 ["規則を守れますか artinya?",["bisa patuhi aturan?","langgar aturan","buat aturan","pulang cepat"],0,"kisoku"],
 ["時間を守れますか artinya?",["bisa tepat waktu?","bisa telat","lembur saja","tidur"],0,"tepat waktu"],
-["日本で何をしたいですか artinya?",["ingin apa di Jepang","pulang kapan","makan apa saja","tidur di mana"],0,"target"],
+["日本で何をしたいですか artinya?",["ingin apa di Jepang","pulang kapan","makan apa","tidur di mana"],0,"target"],
 ["将来の夢は何ですか artinya?",["mimpi masa depan apa","hobi apa","umur berapa","asal mana"],0,"yume"],
 ["お金を何に使いますか artinya?",["uang untuk apa","uang berapa","gaji kapan","tabungan di mana"],0,"tujuan uang"],
-["Jawab tujuan uang?",["家族のために貯金します","遊びます saja","tidak tahu","habis semua"],0,"nabung keluarga"],
+["Jawab tujuan uang aman?",["家族のために貯金します","遊びます saja","tidak tahu","habis semua"],0,"menabung"],
 ["寒いところでも大丈夫ですか artinya?",["tempat dingin tidak apa-apa?","panas saja","salju saja","rumah di mana"],0,"siap dingin"],
 ["田舎でも大丈夫ですか artinya?",["di desa tidak apa-apa?","kota saja","gunung saja","laut saja"],0,"inaka"],
-["質問はありますか artinya?",["ada pertanyaan?","ada uang?","ada waktu saja","ada teman?"],0,"shitsumon"],
+["質問はありますか artinya?",["ada pertanyaan?","ada uang?","ada teman?","ada waktu?"],0,"shitsumon"],
 ["Terakhir bilang?",["ありがとうございました","じゃあね","またね","バイバイ"],0,"penutup formal"]
-);
-</script>
-<script>
-let peta={
-"Bedah Soal JFT-Basic":["Bedah Pola JFT","JFT Simulasi 1","JFT Simulasi 2","JFT Simulasi 3"],
-"Drill JFT Modul 1":["Drill Hari 1 Perkenalan","Drill Hari 2 Keluarga","Drill Hari 3 Rumah","Drill Hari 4 Rutinitas","Drill Hari 5 Hobi","Drill Hari 6 Cuaca","Drill Hari 7 Review"],
-"Drill JFT Modul 2":["JFT Simulasi 1","JFT Simulasi 2","JFT Simulasi 3"],
-"Mensetsu SSW":["Mensetsu 1 Etika","Mensetsu 2 Jikoshoukai","Mensetsu 3 Umum 1-15","Mensetsu 4 Umum 16-30"],
-"SSW Kaigo":["Mensetsu Kaigo"],
-"SSW Makanan":["Mensetsu Restoran","Mensetsu Pengolahan Makanan"],
-"SSW Pertanian":["Mensetsu Pertanian","Mensetsu Peternakan","Mensetsu Perikanan"],
-"SSW Pengemudi":["Mensetsu Transportasi"],
-"SSW Otomotif":["Mensetsu Perawatan Mobil"],
-"SSW Aviation":["Mensetsu Penerbangan"],
-"Hiragana & katakana":["Kana"],
-"Kosakata SSW":["Mensetsu 3 Umum 1-15"],
-"Pola kalimat JFT":["Bedah Pola JFT"],
-"Ungkapan kerja":["Mensetsu 1 Etika","Mensetsu 2 Jikoshoukai"],
-"Kanji dasar":["Kanji"],
-"Kata kerja":["Kata Kerja"],
-"Kata sifat":["Kata Sifat"],
-"Partikel":["Partikel"],
-"Angka & jam":["Angka"],
-"Kosakata harian":["Kosakata"],
-"Tanda di Jepang":["Mensetsu 1 Etika"],
-"Budaya kerja":["Mensetsu 4 Umum 16-30"],
-"Tips JFT":["Bedah Pola JFT"],
-"Game kana":["Kana"]
-};
-function bukaPeta(judul){
-let daftar=(peta[judul]||[]).filter(k=>B[k]);
-bp.style.display="block";
-if(!daftar.length){bp.innerHTML="<h2>"+judul+"</h2><p>Materi ini lagi disiapin, bentar lagi ada ya.</p><button id='tutup2' style='padding:12px 20px'>Tutup</button>";document.getElementById("tutup2").onclick=()=>bp.style.display="none";return}
-bp.innerHTML="<h2>"+judul+"</h2>"+daftar.map(k=>'<button data-k="'+k+'" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff8f0;font-size:16px">'+k+" ("+B[k].length+" soal)</button>").join("")+'<button id="tutup2" style="margin-top:16px;padding:12px 20px">Tutup</button>';
-bp.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>mulai(b.dataset.k));
-document.getElementById("tutup2").onclick=()=>bp.style.display="none";
-}
-setTimeout(function(){
-document.querySelectorAll("div,a,li,button").forEach(el=>{
-let t=(el.innerText||"").trim();
-Object.keys(peta).forEach(j=>{
-if(t.includes(j)&&t.length<j.length+30&&!el.dataset.sambung){
-el.dataset.sambung="1";el.style.cursor="pointer";
-el.addEventListener("click",function(e){e.preventDefault();bukaPeta(j)});
-}
-});
-});
-},500);
-</script>
-<script>
-B["Mensetsu Kaigo"]=B["Mensetsu Kaigo"]||[];
-B["Mensetsu Kaigo"].push(
+]);
+tambah("Mensetsu Kaigo",[
 ["なぜ介護を選びましたか artinya?",["kenapa pilih kaigo","kenapa telat","kenapa pulang","kenapa diam"],0,"alasan kaigo"],
-["Jawaban aman kaigo?",["お年寄りの役に立ちたいです","gaji saja","ikut teman","tidak tahu"],0,"membantu lansia"],
+["Jawaban aman kaigo?",["お年寄りの役に立ちたいです","gaji saja","ikut teman","tidak tahu"],0,"bantu lansia"],
 ["お年寄り artinya?",["lansia","anak","bayi","dokter"],0,"otoshiyori"],
 ["夜勤できますか artinya?",["bisa shift malam","bisa libur","bisa pulang","bisa tidur"],0,"yakin"],
-["体力に自信がありますか artinya?",["percaya diri soal stamina?","kuat makan?","bisa lari saja","sehat saja"],0,"tairyoku"],
-["優しくできますか artinya?",["bisa lembut?","bisa marah","cepat saja","diam saja"],0,"yasashiku"],
+["体力に自信がありますか artinya?",["percaya diri stamina?","kuat makan?","bisa lari saja","sehat saja"],0,"tairyoku"],
+["優しくできますか artinya?",["bisa lembut?","bisa marah","cepat saja","diam"],0,"yasashiku"],
 ["認知症 artinya?",["demensia","flu","patah tulang","demam"],0,"ninchishou"],
-["食事の介助 artinya?",["bantu makan","bantu tidur saja","bantu jalan saja","bantu mandi saja"],0,"kaijo"]
-);
-B["Mensetsu Restoran"]=B["Mensetsu Restoran"]||[];
-B["Mensetsu Restoran"].push(
+["食事の介助 artinya?",["bantu makan","bantu tidur","bantu jalan","bantu mandi"],0,"shokuji kaijo"]
+]);
+tambah("Mensetsu Restoran",[
 ["なぜ外食を選びましたか artinya?",["kenapa pilih restoran","kenapa makan","kenapa lapar","kenapa pulang"],0,"gaishoku"],
-["接客 artinya?",["melayani pelanggan","masak saja","cuci piring saja","kasir saja"],0,"sekkyaku"],
-["笑顔で働けますか artinya?",["bisa kerja sambil senyum?","marah saja","diam saja","tidur saja"],0,"egao"],
+["接客 artinya?",["melayani pelanggan","memasak saja","cuci piring saja","kasir saja"],0,"sekkyaku"],
+["笑顔で働けますか artinya?",["bisa kerja sambil senyum?","bisa marah","bisa diam","bisa tidur"],0,"egao"],
 ["忙しいときでも大丈夫ですか artinya?",["saat sibuk tidak apa-apa?","sepi saja","libur saja","pulang saja"],0,"sibuk"],
 ["注文 artinya?",["pesanan","menu saja","harga saja","meja"],0,"chuumon"],
-["いらっしゃいませ artinya?",["selamat datang di toko","selamat pulang","terima kasih saja","permisi saja"],0,"sambutan"],
-["衛生 artinya?",["kebersihan higienis","kecepatan","keramahan saja","harga"],0,"eisei"],
-["土日働けますか artinya?",["bisa kerja Sabtu Minggu?","libur weekend","pulang saja","tidur saja"],0,"weekend"]
-);
-B["Mensetsu Pertanian"]=B["Mensetsu Pertanian"]||[];
-B["Mensetsu Pertanian"].push(
-["なぜ農業を選びましたか artinya?",["kenapa pilih pertanian","kenapa makan sayur","di desa saja","kenapa pulang"],0,"nougyou"],
-["外で働けますか artinya?",["bisa kerja di luar?","kantor saja","rumah saja","tidur saja"],0,"outdoor"],
-["暑いところでも大丈夫ですか artinya?",["tempat panas tidak apa-apa?","dingin saja","sejuk saja","hujan saja"],0,"siap panas"],
+["いらっしゃいませ artinya?",["selamat datang di toko","selamat pulang","terima kasih","permisi"],0,"sambutan"],
+["衛生 artinya?",["kebersihan","kecepatan","keramahan saja","harga"],0,"eisei"],
+["土日働けますか artinya?",["bisa kerja weekend?","libur weekend","pulang","tidur"],0,"weekend"]
+]);
+tambah("Mensetsu Pertanian",[
+["なぜ農業を選びましたか artinya?",["kenapa pilih pertanian","suka sayur saja","di desa saja","pulang"],0,"nougyou"],
+["外で働けますか artinya?",["bisa kerja di luar?","kantor saja","rumah saja","tidur"],0,"outdoor"],
+["暑いところでも大丈夫ですか artinya?",["panas tidak apa-apa?","dingin saja","sejuk saja","hujan saja"],0,"siap panas"],
 ["野菜 artinya?",["sayur","buah saja","nasi","daging"],0,"yasai"],
 ["収穫 artinya?",["panen","tanam saja","siram saja","jual saja"],0,"shuukaku"],
-["朝早く起きられますか artinya?",["bisa bangun pagi?","tidur siang saja","telat saja","begadang saja"],0,"pagi"],
-["虫は大丈夫ですか artinya?",["serangga tidak apa-apa?","takut saja","suka saja","makan saja"],0,"mushi"],
+["朝早く起きられますか artinya?",["bisa bangun pagi?","tidur siang","telat","begadang"],0,"pagi"],
+["虫は大丈夫ですか artinya?",["serangga tidak apa-apa?","takut saja","suka saja","makan serangga"],0,"mushi"],
 ["体力がありますか artinya?",["punya stamina?","punya uang","punya teman","punya rumah"],0,"tairyoku"]
-);
-B["Mensetsu Manufaktur"]=B["Mensetsu Manufaktur"]||[];
-B["Mensetsu Manufaktur"].push(
-["なぜ製造を選びましたか artinya?",["kenapa pilih manufaktur","buat barang saja","di pabrik saja","kenapa pulang"],0,"seizou"],
+]);
+tambah("Mensetsu Manufaktur",[
+["なぜ製造を選びましたか artinya?",["kenapa pilih manufaktur","buat barang saja","di pabrik saja","pulang"],0,"seizou"],
 ["工場 artinya?",["pabrik","kantor saja","toko","sekolah"],0,"koujou"],
-["同じ作業でも大丈夫ですか artinya?",["kerja berulang tidak apa-apa?","bosan saja","ganti terus","pulang saja"],0,"repetitif"],
-["細かい作業ができますか artinya?",["bisa kerja detail?","kasar saja","cepat saja","diam saja"],0,"detail"],
+["同じ作業でも大丈夫ですか artinya?",["kerja berulang tidak apa-apa?","bosan saja","ganti terus","pulang"],0,"repetitif"],
+["細かい作業ができますか artinya?",["bisa kerja detail?","kasar saja","cepat saja","diam"],0,"komakai"],
 ["安全 artinya?",["keselamatan","kecepatan","kebersihan saja","harga"],0,"anzen"],
 ["立ち仕事 artinya?",["kerja berdiri","kerja duduk","kerja tidur","jalan saja"],0,"tachishigoto"],
-["交代制 artinya?",["sistem shift","libur tetap","gaji tetap saja","kontrak saja"],0,"koutaisei"],
+["交代制 artinya?",["sistem shift","libur tetap","gaji tetap","kontrak saja"],0,"koutaisei"],
 ["検査 artinya?",["inspeksi kualitas","packing saja","angkut saja","bersih saja"],0,"kensa"]
-);
-B["Mensetsu Konstruksi"]=B["Mensetsu Konstruksi"]||[];
-B["Mensetsu Konstruksi"].push(
-["なぜ建設を選びましたか artinya?",["kenapa pilih konstruksi","bangun rumah saja","di luar saja","kenapa pulang"],0,"kensetsu"],
-["高いところは大丈夫ですか artinya?",["tempat tinggi tidak apa-apa?","takut saja","rendah saja","dalam saja"],0,"tinggi"],
+]);
+tambah("Mensetsu Konstruksi",[
+["なぜ建設を選びましたか artinya?",["kenapa pilih konstruksi","bangun rumah saja","di luar saja","pulang"],0,"kensetsu"],
+["高いところは大丈夫ですか artinya?",["tempat tinggi tidak apa-apa?","takut saja","rendah saja","dalam saja"],0,"takai tokoro"],
 ["ヘルメット artinya?",["helm","sarung tangan","sepatu","masker"],0,"herumetto"],
 ["安全第一 artinya?",["keselamatan nomor satu","cepat nomor satu","murah nomor satu","gaji nomor satu"],0,"anzen daiichi"],
-["重いものを持てますか artinya?",["bisa angkat berat?","ringan saja","dorong saja","diam saja"],0,"omoi mono"],
-["外で働けますか artinya?",["bisa kerja di luar?","kantor saja","rumah saja","tidur saja"],0,"outdoor"],
+["重いものを持てますか artinya?",["bisa angkat berat?","ringan saja","dorong saja","diam"],0,"omoi mono"],
+["外で働けますか artinya?",["bisa kerja di luar?","kantor saja","rumah saja","tidur"],0,"outdoor"],
 ["現場 artinya?",["lokasi proyek","kantor saja","rumah saja","toko"],0,"genba"],
-["チームで働けますか artinya?",["bisa kerja tim?","sendiri saja","bos saja","libur saja"],0,"tim"]
-);
-B["Mensetsu Hotel"]=B["Mensetsu Hotel"]||[];
-B["Mensetsu Hotel"].push(
-["なぜ宿泊を選びましたか artinya?",["kenapa pilih hotel","tidur saja","liburan saja","kenapa pulang"],0,"shukuhaku"],
-["お客様 artinya?",["tamu pelanggan","karyawan saja","bos saja","teman"],0,"okyakusama"],
+["道具 artinya?",["perkakas","mesin saja","bahan saja","helm saja"],0,"dougu"]
+]);
+tambah("Mensetsu Hotel",[
+["なぜ宿泊を選びましたか artinya?",["kenapa pilih hotel","tidur saja","liburan saja","pulang"],0,"shukuhaku"],
+["お客様 artinya?",["tamu / pelanggan","karyawan saja","bos saja","teman"],0,"okyakusama"],
 ["笑顔 artinya?",["senyum","marah","sedih","diam"],0,"egao"],
-["ベッドメイク artinya?",["merapikan tempat tidur","buat kasur saja","tidur saja","cuci saja"],0,"bed make"],
+["ベッドメイク artinya?",["merapikan tempat tidur","membuat kasur","tidur saja","cuci saja"],0,"bed make"],
 ["清掃 artinya?",["pembersihan","pelayanan saja","masak saja","antar saja"],0,"seisou"],
-["英語はできますか artinya?",["bisa bahasa Inggris?","Jepang saja","masak saja","nyanyi saja"],0,"eigo"],
-["土日働けますか artinya?",["bisa kerja weekend?","libur saja","pulang saja","tidur saja"],0,"weekend"],
-["丁寧 artinya?",["sopan teliti","cepat saja","kasar","diam saja"],0,"teinei"]
-);
-B["Mensetsu Perikanan"]=B["Mensetsu Perikanan"]||[];
-B["Mensetsu Perikanan"].push(
-["なぜ漁業を選びましたか artinya?",["kenapa pilih perikanan","makan ikan saja","di laut saja","kenapa pulang"],0,"gyogyou"],
+["英語はできますか artinya?",["bisa bahasa Inggris?","bahasa Jepang saja","bisa masak","bisa nyanyi"],0,"eigo"],
+["土日働けますか artinya?",["bisa kerja weekend?","libur weekend saja","pulang","tidur"],0,"weekend"],
+["丁寧 artinya?",["sopan / teliti","cepat saja","kasar","diam saja"],0,"teinei"]
+]);
+tambah("Mensetsu Perikanan",[
+["なぜ漁業を選びましたか artinya?",["kenapa pilih perikanan","makan ikan saja","di laut saja","pulang"],0,"gyogyou"],
 ["船 artinya?",["kapal","mobil","pesawat","kereta"],0,"fune"],
-["船に酔いますか artinya?",["mabuk laut?","suka kapal saja","renang saja","takut air saja"],0,"yoimasu"],
+["船に酔いますか artinya?",["mabuk laut?","suka kapal saja","bisa renang saja","takut air saja"],0,"yoimasu"],
 ["魚 artinya?",["ikan","daging","sayur","nasi"],0,"sakana"],
 ["朝早く働けますか artinya?",["bisa kerja pagi?","siang saja","malam saja","telat saja"],0,"pagi"],
-["寒いところでも大丈夫ですか artinya?",["tempat dingin tidak apa-apa?","panas saja","sejuk saja","dalam saja"],0,"dingin"],
-["泳げますか artinya?",["bisa berenang?","lari saja","masak saja","nyanyi saja"],0,"oyogemasu"],
+["寒いところでも大丈夫ですか artinya?",["dingin tidak apa-apa?","panas saja","sejuk saja","dalam saja"],0,"dingin"],
+["泳げますか artinya?",["bisa berenang?","bisa lari","bisa masak","bisa nyanyi"],0,"oyogemasu"],
 ["加工 artinya?",["pengolahan","tangkap saja","jual saja","makan saja"],0,"kakou"]
-);
+]);
 </script>
 <script>
-B["Mensetsu Peternakan"]=B["Mensetsu Peternakan"]||[];
-B["Mensetsu Peternakan"].push(
-["なぜ畜産を選びましたか artinya?",["kenapa pilih peternakan","suka hewan saja","di desa saja","kenapa pulang"],0,"chikusan"],
+tambah("Mensetsu Peternakan",[
+["なぜ畜産を選びましたか artinya?",["kenapa pilih peternakan","suka hewan saja","di desa saja","pulang"],0,"chikusan"],
 ["牛 artinya?",["sapi","babi","ayam","kuda"],0,"ushi"],
 ["豚 artinya?",["babi","sapi","kambing","ayam"],0,"buta"],
 ["鶏 artinya?",["ayam","bebek","sapi","babi"],0,"niwatori"],
@@ -1063,21 +586,19 @@ B["Mensetsu Peternakan"].push(
 ["匂いは大丈夫ですか artinya?",["bau tidak apa-apa?","wangi saja","tidak bau saja","pulang saja"],0,"nioi"],
 ["朝早く働けますか artinya?",["bisa kerja pagi?","siang saja","telat saja","tidur saja"],0,"pagi"],
 ["餌 artinya?",["pakan ternak","air saja","kandang saja","susu saja"],0,"esa"]
-);
-B["Mensetsu Pengolahan Makanan"]=B["Mensetsu Pengolahan Makanan"]||[];
-B["Mensetsu Pengolahan Makanan"].push(
-["なぜ食品製造を選びましたか artinya?",["kenapa pilih pengolahan makanan","suka makan saja","masak saja","kenapa pulang"],0,"shokuhin seizou"],
+]);
+tambah("Mensetsu Pengolahan Makanan",[
+["なぜ食品製造を選びましたか artinya?",["kenapa pilih pengolahan makanan","suka makan saja","masak saja","pulang"],0,"shokuhin seizou"],
 ["衛生 artinya?",["kebersihan higienis","kecepatan","harga","rasa saja"],0,"eisei"],
 ["手洗い artinya?",["cuci tangan","cuci kaki","cuci baju","cuci piring saja"],0,"tearai"],
-["同じ作業でも大丈夫ですか artinya?",["kerja berulang tidak apa-apa?","bosan saja","ganti terus","pulang saja"],0,"repetitif"],
+["同じ作業でも大丈夫ですか artinya?",["kerja berulang tidak apa-apa?","bosan saja","ganti terus","pulang"],0,"repetitif"],
 ["立ち仕事 artinya?",["kerja berdiri","kerja duduk","kerja tidur","jalan saja"],0,"tachishigoto"],
-["冷蔵庫 artinya?",["kulkas ruang dingin","oven saja","meja saja","timbangan saja"],0,"reizouko"],
+["冷蔵庫 artinya?",["kulkas / ruang dingin","oven saja","meja saja","timbangan saja"],0,"reizouko"],
 ["寒いところで働けますか artinya?",["bisa kerja tempat dingin?","panas saja","sejuk saja","luar saja"],0,"dingin"],
 ["検査 artinya?",["inspeksi kualitas","packing saja","angkut saja","jual saja"],0,"kensa"]
-);
-B["Mensetsu Pembersihan Gedung"]=B["Mensetsu Pembersihan Gedung"]||[];
-B["Mensetsu Pembersihan Gedung"].push(
-["なぜビルクリーニングを選びましたか artinya?",["kenapa pilih cleaning gedung","bersih saja","di gedung saja","kenapa pulang"],0,"biru kuriiningu"],
+]);
+tambah("Mensetsu Pembersihan Gedung",[
+["なぜビルクリーニングを選びましたか artinya?",["kenapa pilih cleaning gedung","bersih saja","di gedung saja","pulang"],0,"biru kuriiningu"],
 ["掃除 artinya?",["bersih-bersih","masak saja","angkut saja","jaga saja"],0,"souji"],
 ["丁寧にできますか artinya?",["bisa teliti sopan?","cepat kasar saja","asal saja","diam saja"],0,"teinei"],
 ["トイレ掃除は大丈夫ですか artinya?",["bersihkan toilet tidak apa-apa?","tidak mau saja","kamar saja","pulang saja"],0,"toire souji"],
@@ -1085,91 +606,29 @@ B["Mensetsu Pembersihan Gedung"].push(
 ["一人で働けますか artinya?",["bisa kerja sendiri?","tim saja","bos saja","libur saja"],0,"hitori"],
 ["ゴミ artinya?",["sampah","debu saja","air saja","kaca saja"],0,"gomi"],
 ["床 artinya?",["lantai","dinding","atap","jendela"],0,"yuka"]
-);
-B["Mensetsu Perawatan Mobil"]=B["Mensetsu Perawatan Mobil"]||[];
-B["Mensetsu Perawatan Mobil"].push(
-["なぜ自動車整備を選びましたか artinya?",["kenapa pilih perawatan mobil
-<script>
-B["Mensetsu Kaigo"]=[
-["なぜ介護を選びましたか artinya?",["kenapa pilih kaigo","kenapa telat","kenapa pulang","kenapa diam"],0,"alasan kaigo"],
-["Jawaban aman kaigo?",["お年寄りの役に立ちたいです","gaji saja","ikut teman","tidak tahu"],0,"membantu lansia"],
-["お年寄り artinya?",["lansia","anak","bayi","dokter"],0,"otoshiyori"],
-["夜勤できますか artinya?",["bisa shift malam","bisa libur","bisa pulang","bisa tidur"],0,"yakin"],
-["体力に自信がありますか artinya?",["percaya diri soal stamina?","kuat makan?","bisa lari saja","sehat saja"],0,"tairyoku"],
-["優しくできますか artinya?",["bisa lembut?","bisa marah","cepat saja","diam saja"],0,"yasashiku"],
-["認知症 artinya?",["demensia","flu","patah tulang","demam"],0,"ninchishou"],
-["食事の介助 artinya?",["bantu makan","bantu tidur saja","bantu jalan saja","bantu mandi saja"],0,"kaijo"]
-];
-</script>
-<script>
-let bukaLama=bukaPeta;
-bukaPeta=function(judul){
-if(judul==="Mensetsu SSW"){
-let daftar=Object.keys(B).filter(k=>k.startsWith("Mensetsu"));
-bp.style.display="block";
-bp.innerHTML="<h2>Mensetsu SSW</h2>"+daftar.map(k=>'<button data-k="'+k+'" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff8f0;font-size:16px">'+k+" ("+B[k].length+" soal)</button>").join("")+'<button id="tutup3" style="margin-top:16px;padding:12px 20px">Tutup</button>';
-bp.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>mulai(b.dataset.k));
-document.getElementById("tutup3").onclick=()=>bp.style.display="none";
-return;
-}
-bukaLama(judul);
-};
-</script>
-<script>
-B["Mensetsu Peternakan"]=[
-["なぜ畜産を選びましたか artinya?",["kenapa pilih peternakan","suka hewan saja","di desa saja","kenapa pulang"],0,"chikusan"],
-["牛 artinya?",["sapi","babi","ayam","kuda"],0,"ushi"],
-["豚 artinya?",["babi","sapi","kambing","ayam"],0,"buta"],
-["鶏 artinya?",["ayam","bebek","sapi","babi"],0,"niwatori"],
-["動物は好きですか artinya?",["suka hewan?","takut saja","makan saja","pelihara saja"],0,"doubutsu"],
-["匂いは大丈夫ですか artinya?",["bau tidak apa-apa?","wangi saja","tidak bau saja","pulang saja"],0,"nioi"],
-["朝早く働けますか artinya?",["bisa kerja pagi?","siang saja","telat saja","tidur saja"],0,"pagi"],
-["餌 artinya?",["pakan ternak","air saja","kandang saja","susu saja"],0,"esa"]
-];
-B["Mensetsu Pengolahan Makanan"]=[
-["なぜ食品製造を選びましたか artinya?",["kenapa pilih pengolahan makanan","suka makan saja","masak saja","kenapa pulang"],0,"shokuhin seizou"],
-["衛生 artinya?",["kebersihan higienis","kecepatan","harga","rasa saja"],0,"eisei"],
-["手洗い artinya?",["cuci tangan","cuci kaki","cuci baju","cuci piring saja"],0,"tearai"],
-["同じ作業でも大丈夫ですか artinya?",["kerja berulang tidak apa-apa?","bosan saja","ganti terus","pulang saja"],0,"repetitif"],
-["立ち仕事 artinya?",["kerja berdiri","kerja duduk","kerja tidur","jalan saja"],0,"tachishigoto"],
-["冷蔵庫 artinya?",["kulkas ruang dingin","oven saja","meja saja","timbangan saja"],0,"reizouko"],
-["寒いところで働けますか artinya?",["bisa kerja tempat dingin?","panas saja","sejuk saja","luar saja"],0,"dingin"],
-["検査 artinya?",["inspeksi kualitas","packing saja","angkut saja","jual saja"],0,"kensa"]
-];
-B["Mensetsu Pembersihan Gedung"]=[
-["なぜビルクリーニングを選びましたか artinya?",["kenapa pilih cleaning gedung","bersih saja","di gedung saja","kenapa pulang"],0,"biru kuriiningu"],
-["掃除 artinya?",["bersih-bersih","masak saja","angkut saja","jaga saja"],0,"souji"],
-["丁寧にできますか artinya?",["bisa teliti sopan?","cepat kasar saja","asal saja","diam saja"],0,"teinei"],
-["トイレ掃除は大丈夫ですか artinya?",["bersihkan toilet tidak apa-apa?","tidak mau saja","kamar saja","pulang saja"],0,"toire souji"],
-["朝早く働けますか artinya?",["bisa kerja pagi?","siang saja","telat saja","tidur saja"],0,"pagi"],
-["一人で働けますか artinya?",["bisa kerja sendiri?","tim saja","bos saja","libur saja"],0,"hitori"],
-["ゴミ artinya?",["sampah","debu saja","air saja","kaca saja"],0,"gomi"],
-["床 artinya?",["lantai","dinding","atap","jendela"],0,"yuka"]
-];
-B["Mensetsu Perawatan Mobil"]=[
-["なぜ自動車整備を選びましたか artinya?",["kenapa pilih perawatan mobil","suka mobil saja","nyetir saja","kenapa pulang"],0,"jidousha seibi"],
+]);
+tambah("Mensetsu Perawatan Mobil",[
+["なぜ自動車整備を選びましたか artinya?",["kenapa pilih perawatan mobil","suka mobil saja","nyetir saja","pulang"],0,"jidousha seibi"],
 ["車 artinya?",["mobil","motor saja","sepeda","bus saja"],0,"kuruma"],
 ["修理 artinya?",["perbaikan","cuci saja","jual saja","sewa saja"],0,"shuuri"],
-["工具 artinya?",["perkakas tools","mesin saja","ban saja","oli saja"],0,"kougu"],
-["免許 artinya?",["SIM lisensi","paspor saja","ijazah saja","kartu saja"],0,"menkyo"],
+["工具 artinya?",["perkakas","mesin saja","ban saja","oli saja"],0,"kougu"],
+["免許 artinya?",["SIM / lisensi","paspor saja","ijazah saja","kartu saja"],0,"menkyo"],
 ["手が汚れても大丈夫ですか artinya?",["tangan kotor tidak apa-apa?","bersih saja","tidak mau saja","pulang saja"],0,"kotor"],
 ["細かい作業ができますか artinya?",["bisa kerja detail?","kasar saja","cepat saja","diam saja"],0,"detail"],
 ["安全 artinya?",["keselamatan","kecepatan","murah","cepat saja"],0,"anzen"]
-];
-</script>
-<script>
-B["Mensetsu Penerbangan"]=[
-["なぜ航空を選びましたか artinya?",["kenapa pilih penerbangan","suka pesawat saja","terbang saja","kenapa pulang"],0,"koukuu"],
+]);
+tambah("Mensetsu Penerbangan",[
+["なぜ航空を選びましたか artinya?",["kenapa pilih penerbangan","suka pesawat saja","terbang saja","pulang"],0,"koukuu"],
 ["空港 artinya?",["bandara","stasiun saja","pelabuhan saja","terminal bus"],0,"kuukou"],
 ["飛行機 artinya?",["pesawat","kapal saja","kereta saja","mobil saja"],0,"hikouki"],
-["荷物 artinya?",["bagasi barang","tiket saja","kursi saja","makanan saja"],0,"nimotsu"],
+["荷物 artinya?",["bagasi","tiket saja","kursi saja","makanan saja"],0,"nimotsu"],
 ["夜勤できますか artinya?",["bisa shift malam?","libur saja","pulang saja","tidur saja"],0,"yakin"],
 ["重い荷物を持てますか artinya?",["bisa angkat bagasi berat?","ringan saja","dorong saja","diam saja"],0,"omoi nimotsu"],
 ["時間を守れますか artinya?",["bisa tepat waktu?","telat saja","santai saja","pulang saja"],0,"tepat waktu"],
 ["安全 artinya?",["keselamatan","kecepatan","murah","nyaman saja"],0,"anzen"]
-];
-B["Mensetsu Transportasi"]=[
-["なぜ運送を選びましたか artinya?",["kenapa pilih logistik","suka truk saja","nyetir saja","kenapa pulang"],0,"unsou"],
+]);
+tambah("Mensetsu Transportasi",[
+["なぜ運送を選びましたか artinya?",["kenapa pilih logistik","suka truk saja","nyetir saja","pulang"],0,"unsou"],
 ["トラック artinya?",["truk","mobil saja","bus saja","kereta saja"],0,"torakku"],
 ["荷物 artinya?",["paket barang","tiket saja","kursi saja","uang saja"],0,"nimotsu"],
 ["配達 artinya?",["pengantaran","pengambilan saja","penjualan saja","penyimpanan saja"],0,"haitatsu"],
@@ -1177,9 +636,9 @@ B["Mensetsu Transportasi"]=[
 ["重いものを持てますか artinya?",["bisa angkat berat?","ringan saja","dorong saja","diam saja"],0,"omoi mono"],
 ["地図 artinya?",["peta","jam saja","alamat saja","telepon saja"],0,"chizu"],
 ["安全運転 artinya?",["mengemudi aman","mengemudi cepat","jauh saja","malam saja"],0,"anzen unten"]
-];
-B["Mensetsu Kereta"]=[
-["なぜ鉄道を選びましたか artinya?",["kenapa pilih kereta api","suka kereta saja","naik kereta saja","kenapa pulang"],0,"tetsudou"],
+]);
+tambah("Mensetsu Kereta",[
+["なぜ鉄道を選びましたか artinya?",["kenapa pilih kereta api","suka kereta saja","naik kereta saja","pulang"],0,"tetsudou"],
 ["駅 artinya?",["stasiun","bandara saja","pelabuhan saja","terminal saja"],0,"eki"],
 ["電車 artinya?",["kereta listrik","bus saja","mobil saja","pesawat saja"],0,"densha"],
 ["線路 artinya?",["rel kereta","jalan saja","jembatan saja","terowongan saja"],0,"senro"],
@@ -1187,5 +646,17 @@ B["Mensetsu Kereta"]=[
 ["安全 artinya?",["keselamatan","kecepatan","murah","nyaman saja"],0,"anzen"],
 ["点検 artinya?",["pemeriksaan","perbaikan saja","pembersihan saja","penjualan saja"],0,"tenken"],
 ["時間を守れますか artinya?",["bisa tepat waktu?","telat saja","santai saja","pulang saja"],0,"tepat waktu"]
-];
+]);
 </script>
+<script>
+let d=document.createElement("div");
+d.innerHTML='<button id="bb" style="position:fixed;bottom:20px;right:20px;z-index:9999;background:#e63946;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-weight:bold">📚 Bank Soal</button><div id="bp" style="display:none;position:fixed;inset:0;background:#fff;z-index:10000;overflow:auto;padding:20px;font-family:sans-serif"></div>';
+document.body.appendChild(d);
+let bp=document.getElementById("bp"),cur=[],ci=0,sc=0,ck="";
+function menu(){bp.innerHTML="<h2>📚 Bank Soal</h2>"+Object.keys(B).map(k=>'<button onclick="mulaiBank(\''+k+'\')" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff8f0;font-size:16px">'+k+" ("+B[k].length+' soal)</button>').join("")+'<button onclick="bp.style.display=\'none\'" style="margin-top:16px;padding:12px 20px">Tutup</button>'}
+function mulaiBank(k){ck=k;cur=B[k];ci=0;sc=0;soalBank()}
+function soalBank(){if(ci>=cur.length){bp.innerHTML="<h2>Selesai! 🎉</h2><p>"+ck+"<br>Skor: "+sc+"/"+cur.length+'</p><button onclick="menu()" style="padding:12px 20px">Kembali</button>';return}let q=cur[ci];bp.innerHTML="<p>"+ck+"<br>Soal "+(ci+1)+"/"+cur.length+"</p><h3>"+q[0]+"</h3>"+q[1].map((o,i)=>'<button onclick="jawabBank('+i+')" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:16px">'+o+"</button>").join("")+'<div id="fb"></div>'}
+function jawabBank(i){let q=cur[ci],ok=i===q[2];if(ok)sc++;document.getElementById("fb").innerHTML="<p>"+(ok?"✅ Benar!":"❌ Salah, jawaban: "+q[1][q[2]])+"<br>"+(q[3]||"")+'</p><button onclick="ci++;soalBank()" style="padding:12px 20px;background:#e63946;color:#fff;border:0;border-radius:10px">Lanjut</button>'}
+document.getElementById("bb").onclick=function(){bp.style.display="block";menu()};
+</script>
+</body></html>
