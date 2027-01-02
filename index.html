@@ -23,7 +23,7 @@ h1{font-size:32px}h2{font-size:30px}p{color:#5b6b82}
 <header><div class="logo"><div class="bunga">🌸</div>Belajar Jepangku</div>
 <button class="dash" onclick="buka('home')">Dashboard</button></header>
 <div id="home"><h1>Belajar</h1><p>Semua materi gratis. Bank soal lengkap ada di tombol merah kanan bawah.</p>
-<h2>Materi</h2><div id="daftar"></div><h2>Mensetsu Bidang</h2><div id="daftarBidang"></div><h2>Materi dasar</h2><div id="daftarGratis"></div></div>
+<h2>Materi</h2><h2>Mensetsu Umum</h2><div id="daftarUmum"></div><div id="daftar"></div><h2>Mensetsu Bidang</h2><div id="daftarBidang"></div><h2>Materi dasar</h2><div id="daftarGratis"></div></div>
 <div id="hira" class="sembunyi"><h1>Hiragana</h1><p>Klik buat dengar.</p><div class="grid" id="grid"></div></div>
 <div id="isi" class="sembunyi"><h1 id="judulIsi"></h1><p>Klik buat dengar.</p><div class="grid2" id="gridIsi"></div></div>
 <div id="lat" class="sembunyi"><h1 id="judulLat"></h1><div class="bar"><div id="isiBar"></div></div>
@@ -32,7 +32,7 @@ h1{font-size:32px}h2{font-size:30px}p{color:#5b6b82}
 <button class="dash" style="width:100%;padding:16px" onclick="lanjut()">Berikutnya</button></div>
 </div>
 <script>
-let M=[["合格","JFT Simulasi 1"],["合格","JFT Simulasi 2"],["合格","JFT Simulasi 3"],["〜て","Bedah Pola JFT"],["面接","Mensetsu 1 Etika"],["面接","Mensetsu 2 Jikoshoukai"],["面接","Mensetsu 3 Umum 1-15"],["面接","Mensetsu 4 Umum 16-30"],["介護","SSW Kaigo"],["農業","SSW Pertanian"],["運送","SSW Pengemudi"],["整備","SSW Otomotif"],["航空","SSW Aviation"]];
+let M=[["合格","JFT Simulasi 1"],["合格","JFT Simulasi 2"],["合格","JFT Simulasi 3"],["〜て","Bedah Pola JFT"],["面接","Mensetsu 1 Etika"],["面接","Mensetsu 2 Jikoshoukai"],["介護","SSW Kaigo"],["農業","SSW Pertanian"],["運送","SSW Pengemudi"],["整備","SSW Otomotif"],["航空","SSW Aviation"]];
 let G=[["あ ア","Hiragana & katakana"],["介護","Kosakata SSW"],["〜て","Pola kalimat JFT"],["挨拶","Ungkapan kerja"],["日本","Kanji dasar"],["行く","Kata kerja"],["大きい","Kata sifat"],["三時","Angka & jam"],["駅","Kosakata harian"],["禁煙","Tanda di Jepang"],["報連相","Budaya kerja"],["合格","Tips JFT"],["遊","Game kana"]];
 function kartu(a){return a.map(m=>`<div class="card" onclick="mulai('${m[1]}')"><div class="atas"><div class="kanji">${m[0]}</div><div class="tag">Gratis</div></div><div class="judul">${m[1]}</div></div>`).join("")}
 daftar.innerHTML=kartu(M);daftarGratis.innerHTML=kartu(G);
@@ -889,5 +889,8 @@ tambah("Mensetsu Kaigo",[
 ["日本語の勉強はどうしていますか。",["毎日少しずつ勉強しています","していません","試験の前だけです","友達に任せます"],0,"belajar tiap hari"],
 ["将来の目標は何ですか。",["介護福祉士になりたいです","すぐ帰国します","仕事を変えます","まだありません"],0,"ingin jadi kaigofukushishi"]
 ]);
+</script>
+<script>
+daftarUmum.innerHTML=kartu([["面","Mensetsu 1 Umum 1-15"],["面","Mensetsu 2 Umum 16-30"],["面","Mensetsu 3 Umum 1-15"],["面","Mensetsu 4 Umum 16-30"]]);
 </script>
 </body></html>
