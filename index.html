@@ -660,4 +660,44 @@ function soalBank(){if(ci>=cur.length){bp.innerHTML="<h2>Selesai! 🎉</h2><p>"+
 function jawabBank(i){let q=cur[ci],ok=i===q[2];if(ok)sc++;document.getElementById("fb").innerHTML="<p>"+(ok?"✅ Benar!":"❌ Salah, jawaban: "+q[1][q[2]])+"<br>"+(q[3]||"")+'</p><button onclick="ci++;soalBank()" style="padding:12px 20px;background:#e63946;color:#fff;border:0;border-radius:10px">Lanjut</button>'}
 document.getElementById("bb").onclick=function(){bp.style.display="block";menu()};
 </script>
+<script>
+tambah("SSW Kaigo",[
+["介護 artinya?",["perawatan lansia","pabrik","pertanian","makanan"],0,"kaigo"],
+["利用者 artinya?",["pengguna layanan","keluarga","dokter","teman"],0,"riyousha"],
+["食事 artinya?",["makan","mandi","tidur","jalan"],0,"shokuji"],
+["入浴 artinya?",["mandi","makan","ganti baju","obat"],0,"nyuuyoku"],
+["排泄 artinya?",["buang air","makan","tidur","olahraga"],0,"haisetsu"],
+["車椅子 artinya?",["kursi roda","tongkat","tempat tidur","meja"],0,"kurumaisu"],
+["杖 artinya?",["tongkat","kursi roda","kacamata","sepatu"],0,"tsue"],
+["高齢者 artinya?",["lansia","anak","dokter","keluarga"],0,"koureisha"],
+["認知症 artinya?",["demensia","diabetes","asma","jantung"],0,"ninchishou"],
+["血圧 artinya?",["tekanan darah","suhu","denyut","berat"],0,"ketsuatsu"],
+["体温 artinya?",["suhu tubuh","tekanan darah","denyut","gula darah"],0,"taion"],
+["脈拍 artinya?",["denyut nadi","suhu","napas","berat"],0,"myakuhaku"],
+["呼吸 artinya?",["napas","batuk","tidur","makan"],0,"kokyuu"],
+["転倒 artinya?",["jatuh","berdiri","duduk","jalan"],0,"tentou"],
+["骨折 artinya?",["patah tulang","luka","memar","demam"],0,"kossetsu"],
+["発熱 artinya?",["demam","dingin","pusing","mual"],0,"hatsunetsu"],
+["痛み artinya?",["nyeri","gatal","bengkak","merah"],0,"itami"],
+["着替え artinya?",["ganti baju","mandi","makan","tidur"],0,"kigae"],
+["移動 artinya?",["pindah / bergerak","berhenti","duduk","tidur"],0,"idou"],
+["記録 artinya?",["catatan","jadwal","obat","laporan lisan"],0,"kiroku"],
+["薬 artinya?",["obat","makanan","minuman","vitamin"],0,"kusuri"],
+["誤嚥 artinya?",["tersedak ke saluran napas","jatuh","demam","luka"],0,"goen"],
+["床ずれ artinya?",["luka tekan","luka bakar","memar","gatal"],0,"tokodzure"],
+["おむつ artinya?",["popok dewasa","handuk","masker","sarung tangan"],0,"omutsu"],
+["見守り artinya?",["mengawasi","meninggalkan","memarahi","mengabaikan"],0,"mimamori"],
+["声かけ artinya?",["menyapa / arahan verbal","berteriak","diam saja","menulis"],0,"koekake"],
+["利用者が転倒しました。まず？",["cek kondisi & lapor","langsung angkat","diamkan","beri makan"],0,"cek dulu"],
+["食事の前に何をしますか？",["cuci tangan","tidur","mandi","olahraga"],0,"cuci tangan"],
+["入浴の水温は約何度？",["40度","20度","30度","60度"],0,"sekitar 40"],
+["認知症の人に大切なのは？",["tenang & dengarkan","marah","abaikan","teriak"],0,"tenang"],
+["血圧が高い時？",["lapor ke perawat","diamkan","beri kopi","suruh lari"],0,"lapor"],
+["車椅子のブレーキはいつ？",["saat pindah tempat","saat jalan","saat makan","saat tidur"],0,"rem dikunci"],
+["口腔ケア artinya?",["perawatan mulut","perawatan kaki","cuci rambut","ganti baju"],0,"mulut"],
+["自立支援 artinya?",["dukung kemandirian","semua dibantu","larang bergerak","suruh diam"],0,"jiritsu shien"],
+["大丈夫ですか artinya?",["anda tidak apa-apa?","selamat pagi","terima kasih","sampai jumpa"],0,"daijoubu"],
+["トイレに行きたい artinya?",["ingin ke toilet","ingin makan","ingin tidur","ingin pulang"],0,"toilet"]
+]);
+</script>
 </body></html>
